@@ -32,7 +32,6 @@
   --green:#7cd463;       /* "Available for work" dot */
   --green-online:#00c16a;/* presence dot on avatar */
   --link:#2e54ff;
-  --dot:#ccc;
 
   /* type */
   --ff-body:"Geist",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
@@ -182,9 +181,6 @@ body:not(.case-page) .card__text{font-weight:var(--fw-light);letter-spacing:var(
 .story__name{margin-top:33px;font-size:var(--fs-home-name);line-height:28px;font-weight:500}
 .story__role{margin-top:7px;font-size:var(--fs-home-text);font-weight:var(--fw-light);letter-spacing:var(--ls-role);color:var(--muted)}
 .story__quote{margin-top:24px;max-width:720px;font-size:var(--fs-home-quote);line-height:1.28;letter-spacing:.007em}
-.dots{display:flex;align-items:center;gap:5px;margin-top:64px}
-.dots i{display:block;width:8px;height:4px;border-radius:2px;background:var(--dot)}
-.dots i.is-active{width:15px;background:#000}
 
 /* ==========================================================================
    Work experience
@@ -283,7 +279,6 @@ br.br-d,br.br-w,br.br-t,br.br-m{display:none}
   .story__name{margin-top:clamp(16px,calc(16px + (100vw - 390px) * 0.04497),33px)}
   .story__role{margin-top:clamp(-2px,calc(-2px + (100vw - 390px) * 0.02381),7px)}
   .story__quote{margin-top:clamp(19px,calc(19px + (100vw - 390px) * 0.01323),24px)}
-  .dots{margin-top:clamp(47px,calc(47px + (100vw - 390px) * 0.04497),64px)}
   .story__quote{max-width:560px;line-height:clamp(22px,calc(22px + (100vw - 390px) * .02646),32px)}
   .work{margin-top:clamp(122px,calc(122px + (100vw - 390px) * 0.15344),180px)}
   .work__sub{margin-top:22px;line-height:clamp(21px,calc(21px + (100vw - 390px) * .00794),24px)}
@@ -333,7 +328,8 @@ br.br-d,br.br-w,br.br-t,br.br-m{display:none}
   .brand__name{display:none}
   .header__in{justify-content:space-between}
 }
-.nw{white-space:nowrap}
+
+.nw{white-space:nowrap}   /* слова с дефисом не рвём по дефису: «UX-/дизайном» */
 
 /* ==========================================================================
    Переносы строк в текстах главной
@@ -349,7 +345,7 @@ body:not(.case-page) :is(.story__quote p,.work__sub,.job__text,.about__text){tex
   body:not(.case-page) :is(.story__quote p,.work__sub,.job__text,.about__text){text-wrap:wrap}   /* EN: переносы только br-d */
 }
 @media (max-width:384px), (min-width:481px) and (max-width:599px), (min-width:960px) and (max-width:1231px){
-  body:not(.case-page) .card__text{text-wrap:balance}   /* без ручных переносов: строки карточки выравниваются по ширине */
+  body:not(.case-page) :is(.card__text,.hero__sub){text-wrap:balance}   /* без ручных переносов: строки выравниваются по ширине */
 }
 @media (min-width:385px) and (max-width:480px), (min-width:600px){
   html[lang="ru"] body:not(.case-page) :is(.story__quote p,.work__sub,.job__text,.about__text){white-space:nowrap}

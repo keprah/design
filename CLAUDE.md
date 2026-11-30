@@ -6,7 +6,7 @@
 - `styles.css` — общие стили и главная; `case.css`, `case.js` — страницы кейсов; `site.js` — модалка «Get in touch», переключатель языка.
 - `index.html`, `ru/index.html`, `cases/*.html`, `ru/cases/*.html` — **генерируются** скриптом `tools/build.py` (тексты EN/RU, разметка) и данными `tools/cases_en.json`, `tools/cases_ru.json`.
   Правки текста и разметки вносим в `tools/build.py` / JSON и запускаем `python3 tools/build.py`. Не правь сгенерированные HTML руками — перезапишутся. Стили правим прямо в CSS.
-- Шрифты Geist и Playfair Display лежат в `fonts/` (woff2, без внешних запросов). Картинки кейсов: `assets/cases/` в репозитории пусто, страницы берут их с `keprah.github.io/portfolio` через `data-remote`. `fetch-images.sh` скачивает их локально.
+- Шрифты Geist и Playfair Display лежат в `fonts/` (woff2, без внешних запросов). Картинки кейсов: обложки лежат в репозитории (`assets/cases/cover_*.webp` — 2400×1600 для заглавной картинки кейса, `cover_*_s.webp` — 1200×800 для карточек; их делаем из макета Home_1440, словарь `COVERS` в `tools/build.py`). Остальные картинки в телах кейсов в репозитории не лежат: страницы берут их с `keprah.github.io/portfolio` через `data-remote`, `fetch-images.sh` скачивает их локально.
 
 ## Макеты и брейкпоинты
 Десктоп ≥960 — Home_1440 (3 колонки), планшет 600–959 — Home_768, мобильный ≤480 — Home_390. Между 390 и 768 размеры шрифтов и главные отступы интерполируются через `clamp()`.
