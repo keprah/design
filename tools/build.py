@@ -27,6 +27,14 @@ DIM = {
     "fin_main": (1500, 877), "fin_sales": (1500, 877), "fin_plan": (1500, 877), "fin_anim": (1000, 562),
     "fin_proto": (1500, 895), "fin_wire": (1500, 382), "fin_layout": (1500, 723), "ds_vars": (1500, 828),
 }
+# обложки кейсов (3:2) лежат в assets/cases/ в репозитории (из макета Home_1440): cover_*.webp 2400×1600 — заглавная
+# картинка кейса, cover_*_s.webp 1200×800 — карточка на главной и в «Других кейсах». Запасного адреса (data-remote) у них нет.
+COVERS = {"crm": "cover_crm", "dashboard": "cover_dashboard", "design-system": "cover_delivery"}
+LOCAL = set()
+for _k in COVERS.values():
+    DIM[_k] = (2400, 1600)
+    DIM[_k + "_s"] = (1200, 800)
+    LOCAL.update((_k, _k + "_s"))
 
 ORDER = ["crm", "dashboard", "design-system"]          # в портфолио только эти три кейса (те же, что на главной)
 SLUG = {"crm": "sales-crm", "dashboard": "financial-dashboard", "design-system": "design-system"}
@@ -43,7 +51,7 @@ T = {
         desc_home="Product Designer specializing in enterprise systems (B2B/B2E): CRM, dashboards, admin panels and back-office services.",
         title_suffix="Ilya Andreev",
         status="Open to offers", hero_title="Product Designer",
-        hero_sub='Enterprise systems (B2B/B2E):<br>CRM, dashboards, admin panels, and <span class="nw">back-office</span> services.',
+        hero_sub='Interfaces and design systems<br class="br-m"> for B2B products',
         cases_aria="Selected cases",
         story_aria="Recommendation", story_name="Roman Runzhin", story_role="CDTO at Keep Calm",
         story_quote='You can count on Ilya. He has a deep understanding<br class="br-d"> of the tasks at hand, works independently, and<br class="br-d"> consistently delivers high-quality results.',
@@ -60,7 +68,7 @@ T = {
                "Designed websites and online stores<br class=\"br-d\"> for the studio's clients: from structure<br class=\"br-d\"> and prototypes to responsive layouts.")],
         remote="Remote",
         about_h="About me", loc="Tbilisi, Georgia",
-        about_text='My name is Ilya. I\'m a product designer specializing in enterprise systems (B2E/B2B)<br class="br-d"> and designing complex interfaces<br class="br-d"> that help employees work faster and make fewer mistakes.',
+        about_text='My name is Ilya. I\'m a product designer specializing in enterprise systems (B2E/B2B)<br class="br-d"> and UX design of complex, <span class="nw">data-heavy</span> interfaces<br class="br-d"> that help employees work faster and make fewer mistakes.',
         contacts="Contacts", book="Book a call", close="Close",
         more="Other cases", type="Type", website="Website", nda="Confidentiality",
         before="Before", after="After", nav_aria="Case sections", prev="Previous slide", next="Next slide", slide="Slide",
@@ -73,7 +81,7 @@ T = {
         desc_home="Продуктовый дизайнер, специализируюсь на корпоративных системах (B2B/B2E): CRM, дашборды, админ-панели и бэк-офисные сервисы.",
         title_suffix="Илья Андреев",
         status="Открыт к предложениям", hero_title="Product Designer",
-        hero_sub='Корпоративные системы (B2B/B2E):<br>CRM, дашборды, админ-панели и <span class="nw">бэк-<br class="br-m">офисные</span> сервисы.',
+        hero_sub='Интерфейсы и <span class="nw">дизайн-системы</span><br class="br-m"> для <span class="nw">B2B-продуктов</span>',
         cases_aria="Избранные кейсы",
         story_aria="Рекомендация", story_name="Роман Рунжин", story_role="CDTO в Keep Calm",
         story_quote='На Илью можно положиться.<br class="br-m"> Он глубоко<br class="br-t"> разбирается<br class="br-d"> в задачах,<br class="br-m"> работает<br class="br-t"> самостоятельно<br class="br-m"> и стабильно выдаёт<br class="br-d br-t"> качественный<br class="br-m"> результат.',
@@ -90,7 +98,7 @@ T = {
                "Проектировал сайты и интернет-<br class=\"br-m\">магазины<br class=\"br-d br-t\"> для клиентов студии:<br class=\"br-m\"> от структуры<br class=\"br-d br-t\"> и прототипов<br class=\"br-m\"> до адаптивных макетов.")],
         remote="Удаленно",
         about_h="Обо мне", loc="Тбилиси, Грузия",
-        about_text='Меня зовут Илья. Я продуктовый дизайнер,<br class="br-m"> специализируюсь<br class="br-t"> на корпоративных<br class="br-d br-m"> системах (B2E/B2B) и занимаюсь<br class="br-t br-m"> проектированием сложных интерфейсов,<br class="br-m"> которые помогают<br class="br-d br-t"> сотрудникам работать<br class="br-m"> быстрее и ошибаться реже.',
+        about_text='Меня зовут Илья. Я продуктовый дизайнер,<br class="br-m"> специализируюсь<br class="br-t"> на корпоративных<br class="br-d br-m"> системах (B2E/B2B) и занимаюсь<br class="br-t br-m"> <span class="nw">UX-дизайном</span> сложных интерфейсов<br class="br-m"> с большим объёмом<br class="br-d br-t"> данных,<br class="br-m"> которые помогают сотрудникам работать<br class="br-t br-m"> быстрее и ошибаться реже.',
         contacts="Контакты", book="Записаться на звонок", close="Закрыть",
         more="Другие кейсы", type="Тип", website="Сайт", nda="Ограничения публикации",
         before="Было", after="Стало", nav_aria="Разделы кейса", prev="Предыдущий слайд", next="Следующий слайд", slide="Слайд",
@@ -101,16 +109,18 @@ T = {
 # короткие названия (как на карточках), текст карточки и alt обложки
 CASE_TXT = {
     "en": {
-        "crm": ("Sales CRM", "Internal sales tool from lead intake to offers and financial calculations.", "Sales CRM screens"),
-        "dashboard": ("Financial dashboard", "Financial monitoring tool, unifying plan vs. actual data, periods and versions.", "Financial dashboard"),
-        "design-system": ("Design system", "Migrated SaaS delivery storefronts to components and variables.", "Design system variables and components"),
+        "crm": ("Sales CRM", "Internal sales tool from lead intake to offers and financial calculations.", "Sales CRM: meeting schedule on a tablet"),
+        "dashboard": ("Financial dashboard", "Financial monitoring tool, unifying plan vs. actual data, periods and versions.", "Financial monitoring dashboard on a monitor"),
+        "design-system": ("Design system", "Migrated SaaS delivery storefronts to components and variables.", "Delivery app: cart screen on a phone"),
     },
     "ru": {
-        "crm": ("CRM для отдела продаж", "Внутренний сервис отдела продаж: от первого обращения до офферов и финансовых расчётов.", "Экраны CRM для отдела продаж"),
-        "dashboard": ("Финансовый дашборд", "Сервис финансового мониторинга: план и факт, периоды и версии данных в одном интерфейсе.", "Финансовый дашборд"),
-        "design-system": ("Дизайн-система", "Перевод клиентских витрин SaaS-платформы доставки на компоненты и переменные.", "Переменные и компоненты дизайн-системы"),
+        "crm": ("CRM для отдела продаж", "Внутренний сервис отдела продаж: от первого обращения до офферов и финансовых расчётов.", "CRM для отдела продаж: график встреч на планшете"),
+        "dashboard": ("Финансовый дашборд", "Сервис финансового мониторинга: план и факт, периоды и версии данных в одном интерфейсе.", "Финансовый дашборд на мониторе"),
+        "design-system": ("Дизайн-система", "Перевод клиентских витрин SaaS-платформы доставки на компоненты и переменные.", "Приложение доставки: экран корзины на телефоне"),
     },
 }
+# заголовок карточки (главная и «Другие кейсы»), если он не совпадает с названием кейса
+CARD_TITLE = {"en": {"design-system": "Delivery service"}, "ru": {"design-system": "Сервис доставки"}}
 
 esc = html.escape
 TR = dict(zip("абвгдежзийклмнопрстуфхцчшщъыьэюя", ["a", "b", "v", "g", "d", "e", "zh", "z", "i", "i", "k", "l", "m", "n", "o", "p", "r", "s", "t", "u", "f", "h", "ts", "ch", "sh", "sch", "", "y", "", "e", "yu", "ya"]))
@@ -148,7 +158,8 @@ def alt_urls(lang, kind, slug):
 def img_tag(key, alt, p, *, eager=False):
     w, h = DIM[key]
     load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
-    return (f'<img src="{p}assets/cases/{key}.webp" data-remote="{REMOTE}{key}.webp" '
+    remote = "" if key in LOCAL else f' data-remote="{REMOTE}{key}.webp"'
+    return (f'<img src="{p}assets/cases/{key}.webp"{remote} '
             f'width="{w}" height="{h}" alt="{esc(alt)}" {load}>')
 
 
@@ -381,11 +392,11 @@ def card_html(cid, L, p, href, home=False):
     lang = L["lang"]
     c = next(c for c in DATA[lang] if c["id"] == cid)
     h1, text, alt = CASE_TXT[lang][cid]
-    k = c["thumb"]
+    h1 = CARD_TITLE[lang].get(cid, h1)
+    k = COVERS[cid] + "_s"
     w, h = DIM[k]
     text_html = (CARD_BR.get(lang, {}).get(cid) if home else None) or esc(text)
-    im = (f'<img src="{p}assets/cases/{k}.webp" data-remote="{REMOTE}{k}.webp" width="{w}" height="{h}" '
-          f'alt="{esc(alt)}" loading="lazy" decoding="async">')
+    im = img_tag(k, alt, p)
     return (f'<li><a class="card" href="{href}"><span class="card__media">{im}</span>'
             f'<span class="card__body"><span class="card__title">{esc(h1)}</span>'
             f'<span class="card__text">{text_html}</span></span></a></li>')
@@ -421,14 +432,8 @@ def build_case(cid, lang):
     slug = SLUG[cid]
     p = pre(lang, "case")
     h1 = CASE_TXT[lang][cid][0]
-    thumb = c["thumb"]
+    cover = COVERS[cid]                                 # заглавная картинка — обложка кейса (та же, что на карточке главной)
     blocks = list(c["blocks"])
-    hero_cap = ""
-    for i, b in enumerate(blocks):                      # обложка = thumb; её подпись остаётся под hero
-        if b["t"] == "fig" and b["k"] == thumb:
-            hero_cap = b["c"]
-            del blocks[i]
-            break
     secs, nav = sections_html(blocks, p, L)
     page = head_html(L, "case", f'{c["title"]} · {L["title_suffix"]}', c["lead"], p)
     page += header_html(L, "case", slug, p)
@@ -440,9 +445,8 @@ def build_case(cid, lang):
     <p class="case-lead">{esc(c["lead"])}</p>
   </header>
 
-  <figure class="case-hero" style="--ar:{ratio([thumb])}">
-    <div class="case-hero__frame">{img_tag(thumb, hero_cap or h1, p, eager=True)}</div>
-    {f'<figcaption>{esc(hero_cap)}</figcaption>' if hero_cap else ''}
+  <figure class="case-hero" style="--ar:{ratio([cover])}">
+    <div class="case-hero__frame">{img_tag(cover, CASE_TXT[lang][cid][2], p, eager=True)}</div>
   </figure>
 
   <div class="case-body">
@@ -506,7 +510,6 @@ def build_home(lang):
     <blockquote class="story__quote">
       <p>{L["story_quote"]}</p>
     </blockquote>
-    <div class="dots" aria-hidden="true"><i></i><i></i><i class="is-active"></i><i></i><i></i><i></i></div>
   </section>
 
   <!-- ============ Work experience ============ -->
