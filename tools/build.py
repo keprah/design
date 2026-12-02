@@ -92,7 +92,7 @@ T = {
               ("Product Designer", "2022–2024", "Schneider Consult",
                "Improved the UX of a retail company's<br class=\"br-d\"> e-commerce: found conversion barriers<br class=\"br-d\"> and evolved the client's design system.")],
         remote="Remote",
-        about_h="About me", loc="Tbilisi, Georgia",
+        about_h="About me",
         about_text='My name is Ilya. I\'m a product designer specializing in UX design of complex,<br class="br-d"> <span class="nw">data-heavy</span> interfaces. I\'ve worked on building and maintaining CRM systems,<br class="br-d"> admin panels and data monitoring systems. I also have experience in e-commerce products,<br class="br-d"> marketing and graphic design.',
         pets_aria="Side projects", pets_h="Side projects",
         pets_sub='In my free time I develop my skills and try<br class="br-d"> new tools and approaches in my work.',
@@ -122,8 +122,8 @@ T = {
               ("Product Designer", "2022–2024", "Schneider Consult",
                "Улучшал UX e-commerce розничной<br class=\"br-m\"> компании:<br class=\"br-d br-t\"> искал барьеры конверсии<br class=\"br-m\"> и развивал дизайн-<br class=\"br-d br-t\">систему клиента.")],
         remote="Удаленно",
-        about_h="Обо мне", loc="Тбилиси, Грузия",
-        about_text='Меня зовут Илья. Я продуктовый дизайнер,<br class="br-t br-m"> специализируюсь на <span class="nw">UX-проектировании</span><br class="br-m"> сложных<br class="br-d br-t"> интерфейсов с большим объёмом<br class="br-m"> данных. Работал над<br class="br-t"> созданием и<br class="br-m"> поддержкой CRM систем,<br class="br-d"> <span class="nw">админ-панелей,</span><br class="br-t br-m"> систем мониторинга данных. Имею опыт<br class="br-m"> работы<br class="br-t"> в <span class="nw">e-com</span> продуктах,<br class="br-d"> маркетинге<br class="br-m"> и графическом дизайне.',
+        about_h="Обо мне",
+        about_text='Меня зовут Илья. Я продуктовый дизайнер,<br class="br-t br-m"> специализируюсь на <span class="nw">UX-проектировании</span><br class="br-m"> сложных<br class="br-d br-t"> интерфейсов с большим объёмом<br class="br-m"> данных. Работал над<br class="br-t"> созданием и<br class="br-m"> поддержкой CRM систем,<br class="br-d"> <span class="nw">админ-панелей,</span><br class="br-t br-m"> систем мониторинга данных. Имею опыт<br class="br-m"> работы<br class="br-t"> в <span class="nw">e-com</span> продуктах, маркетинге<br class="br-d br-m"> и графическом дизайне.',
         pets_aria="Пет-проекты", pets_h="Пет-проекты",
         pets_sub='В свободное время развиваю<br class="br-m"> навыки, тестирую новые<br class="br-d br-t"> инструменты<br class="br-m"> и подходы в работе.',
         contacts="Контакты", book="Записаться на звонок", close="Закрыть",
@@ -203,7 +203,6 @@ def ratio(keys):
 CHEV_L = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 5 8.5 12l7 7"/></svg>'
 CHEV_R = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 5l7 7-7 7"/></svg>'
 MAIL_SVG = '<svg width="20" height="16" viewBox="0 0 20 16" aria-hidden="true"><path fill="currentColor" d="M2 0h16a2 2 0 012 2v.5l-10 6.4L0 2.5V2a2 2 0 012-2zM0 5l9.5 6a1 1 0 001 0L20 5v9a2 2 0 01-2 2H2a2 2 0 01-2-2z"/></svg>'
-PIN_SVG = '<svg width="16" height="20" viewBox="0 0 16 20" aria-hidden="true"><path transform="translate(1 0) scale(.875 1)" fill="currentColor" d="M8 0C3.6 0 0 3.5 0 7.9c0 5.4 6.4 11.4 7.2 12 .5.4 1.1.4 1.6 0C9.6 19.3 16 13.3 16 7.9 16 3.5 12.4 0 8 0zm0 11a3.1 3.1 0 110-6.2A3.1 3.1 0 018 11z"/></svg>'
 X_SVG = '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M.75.75l12.5 12.5M13.25.75L.75 13.25"/></svg>'
 
 
@@ -340,7 +339,7 @@ def header_html(L, kind, slug, p):
 <header class="header">
   <div class="header__in">
     <a class="brand" href="{home}" aria-label="{esc(L["brand_aria"])}">
-      <span class="avatar" aria-hidden="true">{L["initials"]}<i class="avatar__dot"></i></span>
+      <span class="avatar" aria-hidden="true"><img src="{p}assets/avatar-ilya.webp" width="36" height="36" alt=""><i class="avatar__dot"></i></span>
       <span class="brand__name">{esc(L["name"])}</span>
     </a>
     <div class="header__actions">
@@ -371,7 +370,7 @@ def strip_br(text, drop=("br-t", "br-m")):
     return re.sub(r'<br class="([^"]*)">', f, text)
 
 
-def about_html(L, p, kind="home", loc=True):
+def about_html(L, p, kind="home"):
     # переносы br-t / br-m сняты с макетов главной (текст 15 px, Light); на страницах кейсов у блока другой кегль —
     # там на планшете и мобильном текст переносится сам
     text = strip_br(L["about_text"]) if kind == "case" else L["about_text"]
@@ -379,7 +378,6 @@ def about_html(L, p, kind="home", loc=True):
   <!-- ============ About me ============ -->
   <section class="about" id="contacts">
     <h2 class="h2">{esc(L["about_h"])}</h2>
-    {f'<p class="about__loc">{PIN_SVG}{esc(L["loc"])}</p>' if loc else ""}
     <p class="about__text">{text}</p>
 
     <h3 class="about__h3">{esc(L["contacts"])}</h3>
@@ -423,8 +421,8 @@ def footer_html(L, kind, slug):
 """
 
 
-def tail_html(L, kind, slug, p, loc=True):
-    return about_html(L, p, kind, loc) + "\n</main>\n" + footer_html(L, kind, slug) + modal_html(L, p) + "\n</body>\n</html>\n"
+def tail_html(L, kind, slug, p):
+    return about_html(L, p, kind) + "\n</main>\n" + footer_html(L, kind, slug) + modal_html(L, p) + "\n</body>\n</html>\n"
 
 
 # ---------------------------------------------------------------------------------------------
@@ -531,7 +529,7 @@ def build_pet(pid, lang):
     hero_html = ""
     if hero:
         hero_html = f"""
-  <figure class="case-hero case-hero--c" style="--ar:{ratio([hero["k"]])}">
+  <figure class="case-hero">
     <div class="case-hero__frame">{img_tag(hero["k"], hero["alt"], p, eager=True)}</div>
   </figure>
 """
@@ -543,7 +541,7 @@ def build_pet(pid, lang):
     <p class="case-lead">{esc(c["lead"])}</p>
   </header>
 {hero_html}
-  <div class="case-body{" case-body--rich" if hero else " case-body--text"}">
+  <div class="case-body{"" if hero else " case-body--text"}">
     <nav class="case-nav" aria-label="{esc(L["nav_aria"])}"><ul>{''.join(f'<li><a href="#{i}">{esc(t)}</a></li>' for i, t in nav)}</ul></nav>
     <div class="case-content">
       {"" if hero else facts_html(c, L)}
@@ -551,7 +549,7 @@ def build_pet(pid, lang):
     </div>
   </div>
 {pets_more_html(pid, L, p) if hero else ""}"""
-    page += tail_html(L, "case", slug, p, loc=not hero)   # в макете страницы с обложкой строки с городом в «Обо мне» нет
+    page += tail_html(L, "case", slug, p)
     out = os.path.join(ROOT, "ru" if lang == "ru" else "", "cases")
     os.makedirs(out, exist_ok=True)
     open(os.path.join(out, slug + ".html"), "w", encoding="utf-8").write(page)
@@ -580,7 +578,7 @@ def build_case(cid, lang):
     <p class="case-lead">{esc(c["lead"])}</p>
   </header>
 
-  <figure class="case-hero" style="--ar:{ratio([cover])}">
+  <figure class="case-hero">
     <div class="case-hero__frame">{img_tag(cover, CASE_TXT[lang][cid][2], p, eager=True)}</div>
   </figure>
 

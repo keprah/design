@@ -10,7 +10,6 @@
 
 .case-page{
   --case-w:min(var(--page-max),calc(100% - var(--pad)*2));  /* контейнер 1184 */
-  --hero-w:min(1264px,calc(100% - var(--pad)*2));           /* hero шире контейнера на 40 с каждой стороны */
   --nav-w:240px;
   --nav-gap:40px;     /* отступ меню → контент */
   --main-w:624px;     /* колонка текста */
@@ -22,21 +21,23 @@
 .case-page main{overflow-x:clip}
 
 /* ---------- Head: title + lead ---------- */
-.case-head{width:var(--case-w);margin:0 auto;padding-top:93px}
-.case-title{font-family:var(--ff-display);font-weight:400;font-size:var(--fs-h1);line-height:1.081;letter-spacing:-.02em;text-wrap:balance}  /* 74 × 1.081 = 80: высота строки как в шаблоне, чтобы не сдвигать всё ниже */
-.case-lead{margin-top:18px;max-width:640px;font-size:var(--fs-text);line-height:24px;letter-spacing:.015em;color:#000}
+.case-head{width:var(--case-w);margin:0 auto;padding-top:96px}   /* 96: заголовок 80 px встаёт на ту же высоту, что в макете */
+.case-title{font-family:var(--ff-display);font-weight:400;font-size:var(--fs-h1);line-height:1.081;letter-spacing:-.02em;text-wrap:balance}
+@media (min-width:960px){.case-title{font-size:calc(var(--fs-h1)*80/74);line-height:1;letter-spacing:0}}   /* макет Case_1440: 80 px без сжатия, высота строки 80; планшет и мобильный — как были */
+.case-lead{margin-top:18px;max-width:640px;font-size:var(--fs-text);line-height:24px;letter-spacing:.015em;font-weight:var(--fw-light);color:#333}   /* Light, #333 — как в макете */
+@media (min-width:960px){.case-lead{margin-top:17px}}   /* заголовок 80 px с высотой строки 80 даёт на 1 px больше — компенсируем */
 
 /* ---------- Hero ---------- */
-.case-hero{width:var(--hero-w);margin:41px auto 0}
-.case-hero__frame{position:relative;aspect-ratio:var(--ar,1264/633);background:var(--hatch);overflow:hidden}   /* --ar = пропорция обложки (3:2), обрезки нет */
+.case-hero{width:var(--case-w);margin:39px auto 0}                      /* обложка по ширине контейнера: 1184 × 633 (макет Case_1440) */
+.case-hero__frame{position:relative;aspect-ratio:1184/633;background:var(--hatch);overflow:hidden}   /* обложки 3:2 обрезаются по центру */
 .case-hero__frame img{width:100%;height:100%;object-fit:cover;object-position:center}
-.case-hero figcaption{margin:12px 0 0;padding-inline:calc((100% - var(--case-w))/2);font-size:var(--fs-text);line-height:24px;letter-spacing:.015em;font-weight:400;color:var(--grey)}
+.case-hero figcaption{margin:12px 0 0;font-size:16px;line-height:24px;letter-spacing:.015em;font-weight:400;color:var(--grey)}
 
 /* ---------- Body grid: nav + content ---------- */
 .case-body{width:var(--case-w);margin:120px auto 0;display:grid;grid-template-columns:var(--nav-w) minmax(0,var(--main-w));column-gap:var(--nav-gap);align-items:start}
 .case-nav{position:sticky;top:32px;padding-top:9px}
 .case-nav ul{display:flex;flex-direction:column;gap:17px;padding-right:24px}
-.case-nav a{position:relative;display:block;padding-left:28px;font-size:var(--fs-text);line-height:24px;letter-spacing:.016em;font-weight:500;color:#000;transition:opacity .15s}
+.case-nav a{position:relative;display:block;padding-left:28px;font-size:16px;line-height:24px;letter-spacing:.017em;font-weight:500;color:#000;transition:opacity .15s}
 .case-nav a::before{content:"";position:absolute;left:10px;top:8px;width:8px;height:8px;border-radius:50%;background:#d9d9d9;transition:background .15s}
 .case-nav a:hover::before,.case-nav a.is-active::before{background:#000}
 
@@ -45,8 +46,9 @@
 .sec+.sec{margin-top:39px}
 .sec__h{font-size:var(--fs-h3);line-height:32px;font-weight:500;color:#000}
 .sec__h+*{margin-top:16px}
-.sec p,.sec li{font-size:var(--fs-text);line-height:24px;letter-spacing:.015em;font-weight:400;color:#333}
-.sec p+p{margin-top:12px}
+.sec__h+p{margin-top:15px}
+.sec p,.sec li{font-size:var(--fs-text);line-height:24px;letter-spacing:.015em;font-weight:var(--fw-light);color:#333}   /* Light, как в макете */
+.sec p+p{margin-top:16px}
 .sec p+ul,.sec ul+p,.sec ul+ul{margin-top:12px}
 .sec ul>li{position:relative;padding-left:20px}
 .sec ul>li+li{margin-top:8px}
@@ -56,7 +58,7 @@
 .facts{margin:0 0 40px;border-top:1px solid var(--line)}
 .facts__row{display:grid;grid-template-columns:132px minmax(0,1fr);column-gap:24px;padding:13px 0;border-bottom:1px solid var(--line)}
 .facts dt{font-size:var(--fs-meta);line-height:24px;letter-spacing:.013em;font-weight:400;color:var(--grey)}
-.facts dd{margin:0;font-size:var(--fs-text);line-height:24px;letter-spacing:.015em;color:#333}
+.facts dd{margin:0;font-size:var(--fs-text);line-height:24px;letter-spacing:.015em;font-weight:var(--fw-light);color:#333}
 .facts a{color:#000;border-bottom:1px solid #c9c9c9;transition:border-color .15s}
 .facts a:hover{border-color:#000}
 .note{margin:-16px 0 40px;font-size:var(--fs-meta);line-height:20px;letter-spacing:.013em;color:var(--grey)}
@@ -70,10 +72,10 @@
 
 /* ---------- Figure / slider ---------- */
 .fig{margin-top:31px;padding-bottom:17px}
-.sec__h+.fig,.sec__h+.slider{margin-top:16px}
+.sec__h+.fig,.sec__h+.slider{margin-top:31px}                           /* от заголовка до картинки 31 (макет Case_1440) */
 .fig__frame,.slide__frame{position:relative;aspect-ratio:var(--ar,3/2);border-radius:4px;overflow:hidden;background:var(--hatch)}
 .fig__frame img,.slide__frame img{width:100%;height:100%;object-fit:contain;display:block}
-.fig figcaption,.slide figcaption{margin-top:14px;font-size:var(--fs-text);line-height:24px;letter-spacing:.015em;font-weight:400;color:var(--grey)}
+.fig figcaption,.slide figcaption{margin-top:14px;font-size:16px;line-height:24px;letter-spacing:.011em;font-weight:400;color:var(--grey)}
 
 .slider{--col-left:calc((100vw - var(--case-w))/2 + var(--nav-w) + var(--nav-gap));margin-top:31px;padding-bottom:17px;margin-right:calc(var(--main-w) - (100vw - var(--col-left)))}
 .slider__track{display:flex;gap:var(--slide-gap);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -84,6 +86,7 @@
 .slider__bars{display:flex;align-items:center;gap:4px}
 .slider__bars button{display:block;width:9px;height:4px;padding:0;border-radius:2px;background:#ccc;transition:width .2s,background .2s}
 .slider__bars button[aria-current="true"]{width:32px;background:#000}
+.slider__ctrl{flex-direction:row-reverse}                               /* в макете стрелки слева, полоски справа */
 .slider__arrows{display:flex;gap:8px}
 .arrow{width:48px;height:48px;display:grid;place-items:center;border-radius:4px;background:#f9f9f9;color:#000;transition:background .15s,color .15s}
 .arrow:hover:not(:disabled){background:#f0f0f0}
@@ -99,7 +102,7 @@
 .case-page .about{margin-top:calc(var(--gap-about) + 4px)}
 
 /* gray icons in About (по шаблону кейса) */
-.case-page .about__loc svg,.case-page .about .mail svg{color:var(--grey)}
+.case-page .about .mail svg{color:var(--grey)}
 
 /* ==========================================================================
    Responsive
@@ -150,21 +153,13 @@
 @media (max-width:959px){.case-body--text{margin-top:48px}}
 @media (max-width:480px){.case-body--text{margin-top:40px}}
 
-/* ---------- Страница пет-проекта с обложкой («Онлайн-радио», макет Case_1440 с каруселями) ---------- */
-.case-head--c .case-title{font-size:calc(var(--fs-h1)*80/74);line-height:1;letter-spacing:0}   /* в макете заголовок 80 px без сжатия */
+/* ---------- Страница пет-проекта «Онлайн-радио» (макет Case_1440): только то, что не относится ко всем кейсам ---------- */
 .case-head--c .case-lead{max-width:460px}                               /* лид в две строки, как в макете */
-.case-hero--c{width:var(--case-w)}                                     /* обложка по ширине контейнера (1184), а не шире него на 40 */
-.case-hero--c .case-hero__frame{aspect-ratio:var(--ar,1184/633)}
-
-.case-body--rich .sec p+p{margin-top:16px}                              /* между абзацами 16, а не 12 */
-.case-body--rich .sec__h+p{margin-top:15px}
-.case-body--rich .sec__h+.fig,.case-body--rich .sec__h+.slider{margin-top:31px}   /* от заголовка до картинки 31, а не 16 */
 
 /* карусели: квадратные слайды 304, зазор 16 (без подписей); мерч — товары на прозрачном фоне, ширина слайда у каждого своя */
 .slider--sq,.slider--merch{--slide-w:min(304px,calc(100vw - var(--pad)*2 - 28px));--slide-gap:16px}   /* на узком экране слайд чуть уже колонки, справа виден край следующего */
-.slider--sq{margin-top:57px}                                            /* от подписи картинки выше до карусели ≈ 93 (в макете), поэтому не 31 */
-.slider--sq .slider__ctrl{margin-top:33px}                              /* от слайдов до полосок и стрелок ≈ 49–51 */
-.case-body--rich .slider__ctrl{flex-direction:row-reverse}              /* в макете стрелки слева, полоски справа */
+.slider--sq{margin-top:57px;padding-bottom:15px}                                            /* от подписи картинки выше до карусели ≈ 93 (в макете), поэтому не 31 */
+.slider--sq .slider__ctrl{margin-top:35px}                              /* от слайдов до полосок и стрелок ≈ 49–51 */
 .slider--merch{--slide-gap:0px}
 .slider--merch .slide{flex:0 0 min(var(--sw),calc(100vw - var(--pad)*2 - 28px));width:min(var(--sw),calc(100vw - var(--pad)*2 - 28px))}
 .slider--merch .slide__frame{aspect-ratio:var(--sar);background:none;border-radius:0}
@@ -177,8 +172,17 @@
 @media (min-width:960px){
   .more--pets+.about{margin-top:calc(var(--gap-about) + 40px)}   /* до «Обо мне» на 36 больше, чем у кейсов (макет) */
   /* карусель идёт от колонки текста до правого края окна (в --case-w процент считался бы от колонки, а не окна) */
-  .case-body--rich .slider{--col-left:calc((100vw - min(1184px,100vw - var(--pad)*2))/2 + var(--nav-w) + var(--nav-gap))}
+  .slider{--col-left:calc((100vw - min(1184px,100vw - var(--pad)*2))/2 + var(--nav-w) + var(--nav-gap))}
   /* одиночная картинка шире колонки текста (как слайд): 700, но не дальше правого поля страницы */
-  .case-body--rich{--col-left:calc((100vw - var(--case-w))/2 + var(--nav-w) + var(--nav-gap))}
-  .case-body--rich .fig{width:min(var(--slide-w),calc(100vw - var(--col-left) - var(--pad)))}
+  .case-body{--col-left:calc((100vw - var(--case-w))/2 + var(--nav-w) + var(--nav-gap))}
+  .case-body .fig{width:min(var(--slide-w),calc(100vw - var(--col-left) - var(--pad)))}
+}
+
+/* мобильный: вместо стрелок только пагинация (полоски), по центру под каруселью */
+@media (max-width:599px){
+  .slider__arrows{display:none}
+  .slider__ctrl{justify-content:center;width:calc(100vw - var(--col-left)*2)}   /* ширина колонки, а не ленты до края окна — иначе полоски съезжают от центра */
+  .slider__bars{gap:6px}
+  .slider__bars button{height:6px;border-radius:3px;position:relative}
+  .slider__bars button::after{content:"";position:absolute;inset:-14px -3px}   /* область нажатия крупнее самой полоски */
 }
