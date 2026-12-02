@@ -2,7 +2,7 @@ from playwright.sync_api import sync_playwright
 import os
 SITE=os.environ.get('TEST_SITE','/tmp/site-test')
 import itertools
-EN=['index','cases/sales-crm','cases/financial-dashboard','cases/design-system','cases/travel-website','cases/restaurant-website']
+EN=['index','cases/sales-crm','cases/financial-dashboard','cases/design-system','cases/travel-website','cases/restaurant-website','cases/ios-sampler','cases/online-radio']
 PAGES=[(SITE+'/'+u+'.html','en') for u in EN]+[(SITE+'/ru/'+u+'.html','ru') for u in EN]
 WIDTHS=[1920,1440,1280,1100,1024,960,900,768,600,480,390,360,320]
 issues=[]
@@ -20,7 +20,7 @@ with sync_playwright() as p:
             pg.click('.header .btn' if 'cases/' in path else '.hero .btn'); pg.wait_for_timeout(200)
             m=pg.evaluate('''()=>{const d=document.getElementById("contact-modal"),r=d.getBoundingClientRect();return {l:Math.round(r.left),r:Math.round(r.right),vw:innerWidth,sw:d.scrollWidth,cw:d.clientWidth,t:Math.round(r.top),b:Math.round(r.bottom),vh:innerHeight}}''')
             mod_bad = m['l']<0 or m['r']>m['vw'] or m['sw']>m['cw'] or m['t']<0 or m['b']>m['vh']
-            if r['over']>0 or r['bad'] or r['h1']!=1 or errs or mod_bad: issues.append((path.split('cases-test/')[1],w,r,m if mod_bad else '',errs[:2]))
+            if r['over']>0 or r['bad'] or r['h1']!=1 or errs or mod_bad: issues.append((os.path.relpath(path,SITE),w,r,m if mod_bad else '',errs[:2]))
             pg.close()
     b.close()
 print('pages',len(PAGES),'widths',len(WIDTHS),'issues',len(issues))

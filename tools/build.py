@@ -15,6 +15,11 @@ DATA = {
     "en": json.load(open(os.path.join(HERE, "cases_en.json"), encoding="utf-8")),
     "ru": json.load(open(os.path.join(HERE, "cases_ru.json"), encoding="utf-8")),
 }
+# пет-проекты: отдельные данные (только текст, без картинок на самих страницах), к кейсам не привязаны
+PET_DATA = {
+    "en": json.load(open(os.path.join(HERE, "pets_en.json"), encoding="utf-8")),
+    "ru": json.load(open(os.path.join(HERE, "pets_ru.json"), encoding="utf-8")),
+}
 REMOTE = "https://keprah.github.io/portfolio/assets/img/"
 EMAIL = "lifespacezero@gmail.com"
 TELEGRAM = "https://t.me/ilya_nwy"
@@ -39,11 +44,18 @@ for _k in COVERS.values():
     DIM[_k] = (2400, 1600)
     DIM[_k + "_s"] = (1200, 800)
     LOCAL.update((_k, _k + "_s"))
+# обложки пет-проектов — только карточки на главной (из макета Home_1440, 524×320 → 1572×960); на страницах пет-проектов картинок нет
+PET_COVERS = {"sampler": "cover_sampler", "radio": "cover_radio"}
+for _k in PET_COVERS.values():
+    DIM[_k + "_s"] = (1572, 960)
+    LOCAL.add(_k + "_s")
 
-ORDER = ["crm", "dashboard", "tourism", "design-system", "restaurant"]   # в портфолио только эти пять кейсов (те же, что на главной)
+ORDER =["crm", "dashboard", "tourism", "design-system", "restaurant"]   # в портфолио только эти пять кейсов (те же, что на главной)
 SLUG = {"crm": "sales-crm", "dashboard": "financial-dashboard", "tourism": "travel-website",
         "design-system": "design-system", "restaurant": "restaurant-website"}
 HOME_CARDS = ORDER                                      # на главной: два широких кейса, под ними три
+PETS = ["sampler", "radio"]                             # пет-проекты (блок на главной между «Опытом» и «Обо мне»)
+PET_SLUG = {"sampler": "ios-sampler", "radio": "online-radio"}   # страницы лежат рядом с кейсами: cases/<slug>.html
 
 # ---------------------------------------------------------------------------------------------
 #  Тексты интерфейса
@@ -56,24 +68,24 @@ T = {
         desc_home="Product Designer specializing in enterprise systems (B2B/B2E): CRM, dashboards, admin panels and back-office services.",
         title_suffix="Ilya Andreev",
         status="Open to offers", hero_title="Product Designer",
-        hero_sub='Interfaces and design systems<br class="br-m"> for B2B products',
+        hero_sub='Interfaces and design systems<br class="br-m"> for B2B and B2C products',
         cases_aria="Selected cases",
         story_aria="Recommendation", story_name="Roman Runzhin", story_role="CDTO at Keep Calm",
         story_quote='You can count on Ilya. He has a deep understanding<br class="br-d"> of the tasks at hand, works independently, and<br class="br-d"> consistently delivers high-quality results.',
         work_h="Work experience",
-        work_sub='<span class="hl">Over 5 years</span> I translate business requirements into clear UX scenarios<br class="br-d"> and functional interface solutions',
+        work_sub='<span class="hl">Over 4 years</span> I translate vague business requirements into clear UX scenarios<br class="br-d"> and functional interface solutions',
         cv="Download CV (pdf)",
         jobs=[("Product / DS Designer", "2024–2026", "Keep Calm Agency",
                "Designed marketplaces, CRMs and dashboards for real estate, restaurants and construction,<br class=\"br-d\"> and led the design system in Figma."),
-              ("Product Designer", "2023–2024", "Serenity Studio",
+              ("Product Designer", "2023–2024", "Mage Studio",
                "Designed websites and online stores for clients:<br class=\"br-d\"> information architecture and<br class=\"br-d\"> interactive prototypes."),
               ("Product Designer", "2022–2024", "Schneider Consult",
-               "Improved the UX of a retail company's<br class=\"br-d\"> e-commerce: found conversion barriers<br class=\"br-d\"> and evolved the client's design system."),
-              ("UX/UI Designer", "2021–2022", "Mage Studio",
-               "Designed websites and online stores<br class=\"br-d\"> for the studio's clients: from structure<br class=\"br-d\"> and prototypes to responsive layouts.")],
+               "Improved the UX of a retail company's<br class=\"br-d\"> e-commerce: found conversion barriers<br class=\"br-d\"> and evolved the client's design system.")],
         remote="Remote",
         about_h="About me", loc="Tbilisi, Georgia",
-        about_text='My name is Ilya. I\'m a product designer specializing in enterprise systems (B2E/B2B)<br class="br-d"> and UX design of complex, <span class="nw">data-heavy</span> interfaces<br class="br-d"> that help employees work faster and make fewer mistakes.',
+        about_text='My name is Ilya. I\'m a product designer specializing in UX design of complex,<br class="br-d"> <span class="nw">data-heavy</span> interfaces. I\'ve worked on building and maintaining CRM systems,<br class="br-d"> admin panels and data monitoring systems. I also have experience in e-commerce products,<br class="br-d"> marketing and graphic design.',
+        pets_aria="Side projects", pets_h="Side projects",
+        pets_sub='In my free time I develop my skills and try<br class="br-d"> new tools and approaches in my work.',
         contacts="Contacts", book="Book a call", close="Close",
         more="Other cases", type="Type", website="Website", nda="Confidentiality",
         before="Before", after="After", nav_aria="Case sections", prev="Previous slide", next="Next slide", slide="Slide",
@@ -86,24 +98,24 @@ T = {
         desc_home="Продуктовый дизайнер, специализируюсь на корпоративных системах (B2B/B2E): CRM, дашборды, админ-панели и бэк-офисные сервисы.",
         title_suffix="Илья Андреев",
         status="Открыт к предложениям", hero_title="Product Designer",
-        hero_sub='Интерфейсы и <span class="nw">дизайн-системы</span><br class="br-m"> для <span class="nw">B2B-продуктов</span>',
+        hero_sub='Интерфейсы и <span class="nw">дизайн-системы</span><br class="br-m"> для B2B и B2C продуктов',
         cases_aria="Избранные кейсы",
         story_aria="Рекомендация", story_name="Роман Рунжин", story_role="CDTO в Keep Calm",
         story_quote='На Илью можно положиться.<br class="br-m"> Он глубоко<br class="br-t"> разбирается<br class="br-d"> в задачах,<br class="br-m"> работает<br class="br-t"> самостоятельно<br class="br-m"> и стабильно выдаёт<br class="br-d br-t"> качественный<br class="br-m"> результат.',
         work_h="Опыт работы",
-        work_sub='<span class="hl">Более 5 лет</span> перевожу бизнес-требования<br class="br-t br-m"> в понятные<br class="br-d"> UX-сценарии и работающие<br class="br-t br-m"> интерфейсные решения',
+        work_sub='<span class="hl">Более 4 лет</span> перевожу расплывчатые<br class="br-t br-m"> бизнес-требования в понятные<br class="br-d br-m"> <span class="nw">UX-сценарии</span><br class="br-t"> и работающие<br class="br-m"> интерфейсные решения',
         cv="Скачать резюме (pdf)",
         jobs=[("Product / DS Designer", "2024–2026", "Keep Calm Agency",
                "Проектировал маркетплейсы, CRM,<br class=\"br-m\"> дашборды<br class=\"br-d br-t\"> для недвижимости,<br class=\"br-m\"> ресторанов и<br class=\"br-d br-t\"> строительства,<br class=\"br-m\"> вёл дизайн-систему на Figma."),
-              ("Product Designer", "2023–2024", "Serenity Studio",
+              ("Product Designer", "2023–2024", "Mage Studio",
                "Проектировал веб-сайты и интернет-<br class=\"br-d br-t br-m\">магазины для заказчиков:<br class=\"br-m\"> информационная<br class=\"br-d br-t\"> архитектура,<br class=\"br-m\"> интерактивные прототипы."),
               ("Product Designer", "2022–2024", "Schneider Consult",
-               "Улучшал UX e-commerce розничной<br class=\"br-m\"> компании:<br class=\"br-d br-t\"> искал барьеры конверсии<br class=\"br-m\"> и развивал дизайн-<br class=\"br-d br-t\">систему клиента."),
-              ("UX/UI Designer", "2021–2022", "Mage Studio",
-               "Проектировал сайты и интернет-<br class=\"br-m\">магазины<br class=\"br-d br-t\"> для клиентов студии:<br class=\"br-m\"> от структуры<br class=\"br-d br-t\"> и прототипов<br class=\"br-m\"> до адаптивных макетов.")],
+               "Улучшал UX e-commerce розничной<br class=\"br-m\"> компании:<br class=\"br-d br-t\"> искал барьеры конверсии<br class=\"br-m\"> и развивал дизайн-<br class=\"br-d br-t\">систему клиента.")],
         remote="Удаленно",
         about_h="Обо мне", loc="Тбилиси, Грузия",
-        about_text='Меня зовут Илья. Я продуктовый дизайнер,<br class="br-m"> специализируюсь<br class="br-t"> на корпоративных<br class="br-d br-m"> системах (B2E/B2B) и занимаюсь<br class="br-t br-m"> <span class="nw">UX-дизайном</span> сложных интерфейсов<br class="br-m"> с большим объёмом<br class="br-d br-t"> данных,<br class="br-m"> которые помогают сотрудникам работать<br class="br-t br-m"> быстрее и ошибаться реже.',
+        about_text='Меня зовут Илья. Я продуктовый дизайнер,<br class="br-t br-m"> специализируюсь на <span class="nw">UX-проектировании</span><br class="br-m"> сложных<br class="br-d br-t"> интерфейсов с большим объёмом<br class="br-m"> данных. Работал над<br class="br-t"> созданием и<br class="br-m"> поддержкой CRM систем,<br class="br-d"> <span class="nw">админ-панелей,</span><br class="br-t br-m"> систем мониторинга данных. Имею опыт<br class="br-m"> работы<br class="br-t"> в <span class="nw">e-com</span> продуктах,<br class="br-d"> маркетинге<br class="br-m"> и графическом дизайне.',
+        pets_aria="Пет-проекты", pets_h="Пет-проекты",
+        pets_sub='В свободное время развиваю<br class="br-m"> навыки, тестирую новые<br class="br-d br-t"> инструменты<br class="br-m"> и подходы в работе.',
         contacts="Контакты", book="Записаться на звонок", close="Закрыть",
         more="Другие кейсы", type="Тип", website="Сайт", nda="Ограничения публикации",
         before="Было", after="Стало", nav_aria="Разделы кейса", prev="Предыдущий слайд", next="Следующий слайд", slide="Слайд",
@@ -114,15 +126,15 @@ T = {
 # короткие названия (как на карточках), текст карточки и alt обложки
 CASE_TXT = {
     "en": {
-        "crm": ("Sales CRM", "Internal sales tool from lead intake to offers and financial calculations.", "Sales CRM: meeting schedule on a tablet"),
-        "dashboard": ("Financial dashboard", "Financial monitoring tool, unifying plan vs. actual data, periods and versions.", "Financial monitoring dashboard on a monitor"),
+        "crm": ("Sales CRM", "Designed an internal tool for the sales team: from first inquiry to offers and financial calculations.", "Sales CRM: meeting schedule on a tablet"),
+        "dashboard": ("Financial dashboard", "Designed a financial monitoring module: plan vs. actual, periods and data versions in one interface.", "Financial monitoring dashboard on a monitor"),
         "tourism": ("Travel company website", "Rebuilt the information architecture, developed the design concept and 30+ responsive layouts.", "Travel company website: Lake Baikal page on a monitor"),
         "design-system": ("Design system", "Migrated SaaS delivery storefronts to components and variables.", "Delivery app: cart screen on a phone"),
         "restaurant": ("Restaurant website", "Designed a website focused on delivery and table booking.", "Restaurant website on a tablet"),
     },
     "ru": {
-        "crm": ("CRM для отдела продаж", "Внутренний сервис отдела продаж: от первого обращения до офферов и финансовых расчётов.", "CRM для отдела продаж: график встреч на планшете"),
-        "dashboard": ("Финансовый дашборд", "Сервис финансового мониторинга: план и факт, периоды и версии данных в одном интерфейсе.", "Финансовый дашборд на мониторе"),
+        "crm": ("CRM для отдела продаж", "Спроектировал внутренний сервис для отдела продаж: от первого обращения до офферов и финансовых расчётов.", "CRM для отдела продаж: график встреч на планшете"),
+        "dashboard": ("Финансовый дашборд", "Спроектировал модуль финансового мониторинга: план и факт, периоды и версии данных в одном интерфейсе.", "Финансовый дашборд на мониторе"),
         "tourism": ("Сайт туристической компании", "Пересобрал информационную архитектуру, разработал дизайн-концепцию и более 30 адаптивных макетов.", "Сайт туристической компании: страница про Байкал на мониторе"),
         "design-system": ("Дизайн-система", "Перевёл клиентские витрины SaaS-платформы доставки на компоненты и переменные.", "Приложение доставки: экран корзины на телефоне"),
         "restaurant": ("Сайт для ресторана", "Спроектировал сайт с фокусом на доставку и бронированием столов.", "Сайт ресторана на планшете"),
@@ -391,8 +403,8 @@ def tail_html(L, kind, slug, p):
 # ---------------------------------------------------------------------------------------------
 # ручные переносы в текстах карточек главной: ≥1232 (Home_1440) · 600–959 (Home_768) · 385–480 (Home_390)
 CARD_BR = {
-    "ru": {"crm": 'Внутренний сервис отдела продаж:<br class="br-m"> от первого обращения<br class="br-w br-t"> до офферов<br class="br-m"> и финансовых расчётов.',
-           "dashboard": 'Сервис финансового мониторинга:<br class="br-m"> план и факт, периоды<br class="br-t"> и версии данных<br class="br-w br-m"> в одном интерфейсе.',
+    "ru": {"crm": 'Спроектировал внутренний сервис для<br class="br-m"> отдела продаж:<br class="br-w br-t"> от первого обращения<br class="br-m"> до офферов и финансовых расчётов.',
+           "dashboard": 'Спроектировал модуль финансового<br class="br-m"> мониторинга:<br class="br-w br-t"> план и факт, периоды<br class="br-m"> и версии данных в одном интерфейсе.',
            "tourism": 'Пересобрал информационную<br class="br-m"> архитектуру,<br class="br-w"> разработал<br class="br-t br-m"> дизайн-концепцию и более 30<br class="br-w br-m"> адаптивных макетов.',
            "design-system": 'Перевёл клиентские витрины SaaS-<br class="br-w br-m">платформы доставки<br class="br-t"> на компоненты<br class="br-w br-m"> и переменные.',
            "restaurant": 'Спроектировал сайт с фокусом на<br class="br-m"> доставку<br class="br-w br-t"> и бронированием столов.'},
@@ -428,10 +440,75 @@ def facts_html(c, L):
     if c.get("link"):
         l = c["link"]
         out.append(f'<div class="facts__row"><dt>{L["website"]}</dt><dd><a href="{esc(l["href"])}" target="_blank" rel="noopener">{esc(l["label"])} ↗</a></dd></div>')
+    for l in c.get("links", []):      # собственные ссылки проекта (сайт, соцсети) — у пет-проектов
+        out.append(f'<div class="facts__row"><dt>{esc(l["k"])}</dt><dd><a href="{esc(l["href"])}" target="_blank" rel="noopener">{esc(l["label"])} ↗</a></dd></div>')
     out.append("</dl>")
     if c.get("nda"):
         out.append(f'<p class="note"><strong>{L["nda"]}</strong>{esc(c["nda"])}</p>')
     return "".join(out)
+
+
+# ---------------------------------------------------------------------------------------------
+#  Пет-проекты: карточки на главной и текстовые страницы (без картинок и без ссылок на кейсы)
+# ---------------------------------------------------------------------------------------------
+# текст карточки и alt обложки (название берётся из pets_*.json)
+PET_TXT = {
+    "en": {"sampler": ("Developed an iOS app for recording, loading, playing back and processing samples in real time.",
+                       "Sampler app on an iPhone held in both hands"),
+           "radio": ("Developed the branding, website and graphics for social media and streaming platforms.",
+                     "Tape Town online radio on a smartphone screen")},
+    "ru": {"sampler": ("Разработал iOS приложение с возможностью записи, загрузки, воспроизведения и обработки семплов в реальном времени",
+                       "Приложение-сэмплер на iPhone в руках"),
+           "radio": ("Разработал брендинг, сайт и графические материалы для социальных сетей и стриминговых платформ",
+                     "Онлайн-радио Tape Town на экране смартфона")},
+}
+# ручные переносы в текстах карточек: ≥1232 (Home_1440) · 600–959 · 385–480; между ними текст переносится сам
+PET_BR = {
+    "ru": {"sampler": 'Разработал iOS приложение с<br class="br-m"> возможностью<br class="br-t"> записи, загрузки,<br class="br-w br-m"> воспроизведения и обработки<br class="br-t br-m"> семплов в реальном времени',
+           "radio": 'Разработал брендинг, сайт и<br class="br-m"> графические материалы<br class="br-w br-t"> для<br class="br-m"> социальных сетей и<br class="br-m"> стриминговых платформ'},
+}
+
+
+def pet_card_html(pid, L, p):
+    lang = L["lang"]
+    c = next(c for c in PET_DATA[lang] if c["id"] == pid)
+    text, alt = PET_TXT[lang][pid]
+    text_html = PET_BR.get(lang, {}).get(pid) or esc(text)
+    return (f'<li><a class="card" href="cases/{PET_SLUG[pid]}.html"><span class="card__media">{img_tag(PET_COVERS[pid] + "_s", alt, p)}</span>'
+            f'<span class="card__body"><span class="card__title">{esc(c["title"])}</span>'
+            f'<span class="card__text">{text_html}</span></span></a></li>')
+
+
+def build_pet(pid, lang):
+    """страница пет-проекта: заголовок, описание, факты и разделы — только текст; «Других кейсов» нет"""
+    L = T[lang]
+    c = next(c for c in PET_DATA[lang] if c["id"] == pid)
+    slug = PET_SLUG[pid]
+    p = pre(lang, "case")
+    secs, nav = sections_html(list(c["blocks"]), p, L)
+    page = head_html(L, "case", f'{c["title"]} · {L["title_suffix"]}', c["lead"], p)
+    page += header_html(L, "case", slug, p)
+    page += f"""
+<main id="top">
+
+  <header class="case-head">
+    <h1 class="case-title">{esc(c["title"])}</h1>
+    <p class="case-lead">{esc(c["lead"])}</p>
+  </header>
+
+  <div class="case-body case-body--text">
+    <nav class="case-nav" aria-label="{esc(L["nav_aria"])}"><ul>{''.join(f'<li><a href="#{i}">{esc(t)}</a></li>' for i, t in nav)}</ul></nav>
+    <div class="case-content">
+      {facts_html(c, L)}
+      {secs}
+    </div>
+  </div>
+"""
+    page += tail_html(L, "case", slug, p)
+    out = os.path.join(ROOT, "ru" if lang == "ru" else "", "cases")
+    os.makedirs(out, exist_ok=True)
+    open(os.path.join(out, slug + ".html"), "w", encoding="utf-8").write(page)
+    return len(nav)
 
 
 # ---------------------------------------------------------------------------------------------
@@ -493,6 +570,7 @@ def build_home(lang):
           <p class="job__text">{txt}</p>
         </div>
       </li>""" for role, years, co, txt in L["jobs"])
+    pets = "\n".join(pet_card_html(pid, L, p) for pid in PETS)
     page = head_html(L, "home", L["title_home"], L["desc_home"], p)
     page += header_html(L, "home", None, p)
     page += f"""
@@ -534,6 +612,17 @@ def build_home(lang):
 
     <ol class="timeline">{jobs}
     </ol>
+  </section>
+
+  <!-- ============ Side projects ============ -->
+  <section class="pets" id="pets" aria-label="{esc(L["pets_aria"])}">
+    <h2 class="h2">{esc(L["pets_h"])}</h2>
+    <p class="work__sub pets__sub">{L["pets_sub"]}</p>
+    <div class="cases cases--pets">
+      <ul class="cases__grid">
+{pets}
+      </ul>
+    </div>
   </section>
 """
     page += tail_html(L, "home", None, p)
@@ -604,11 +693,13 @@ if __name__ == "__main__":
     elif arg == "modal":
         build_modal(); print("modal built")
     else:
-        keep = {SLUG[c] + ".html" for c in ORDER}
+        keep = {SLUG[c] + ".html" for c in ORDER} | {PET_SLUG[c] + ".html" for c in PETS}
         for lang in ("en", "ru"):
             build_home(lang)
             for cid in ORDER:
                 print(lang, cid, build_case(cid, lang))
+            for pid in PETS:
+                print(lang, "pet", pid, build_pet(pid, lang))
             # страницы кейсов, которых больше нет в ORDER, удаляем
             d = os.path.join(ROOT, "ru" if lang == "ru" else "", "cases")
             for f in os.listdir(d):

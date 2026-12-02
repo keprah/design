@@ -211,6 +211,16 @@ body:not(.case-page) .card__text{font-weight:var(--fw-light);letter-spacing:var(
 .job__text{margin-top:12px;margin-right:-16px;font-size:var(--fs-small);line-height:20px;font-weight:var(--fw-light);letter-spacing:var(--ls-jtext);color:var(--text-soft)}
 
 /* ==========================================================================
+   Side projects (Пет-проекты): заголовок и подзаголовок как у «Опыта», под ними две карточки
+   ========================================================================== */
+.pets{display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:var(--gap-xl)}
+.pets>:is(.h2,.pets__sub){padding-inline:var(--pad)}
+.cases--pets{width:min(1112px,calc(100% - var(--pad)*2));margin-top:40px;text-align:left}   /* Home_1440: две карточки 548 px (обложка 524×320), зазор 16 */
+@media (min-width:960px){
+  .cases--pets .cases__grid li:nth-child(-n+2) .card__media{aspect-ratio:131/80}
+}
+
+/* ==========================================================================
    About me
    ========================================================================== */
 .about{display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:var(--gap-about);padding-inline:var(--pad)}
@@ -279,6 +289,7 @@ br.br-d,br.br-w,br.br-t,br.br-m{display:none}
   .cases .card__media{aspect-ratio:auto;height:242px}
   .cases .card__body{padding:20px 12px 12px}
   .cases .card__title{margin-bottom:8px;letter-spacing:.012em}
+  .cases--pets{margin-top:clamp(30px,calc(30px + (100vw - 390px) * .0265),40px)}
 
   .story{margin-top:clamp(100px,calc(100px + (100vw - 390px) * 0.21164),180px)}
   .story__avatar{width:clamp(80px,calc(80px + (100vw - 390px) * 0.10582),120px);height:clamp(80px,calc(80px + (100vw - 390px) * 0.10582),120px)}
@@ -286,7 +297,7 @@ br.br-d,br.br-w,br.br-t,br.br-m{display:none}
   .story__role{margin-top:clamp(-2px,calc(-2px + (100vw - 390px) * 0.02381),7px)}
   .story__quote{margin-top:clamp(19px,calc(19px + (100vw - 390px) * 0.01323),24px)}
   .story__quote{max-width:560px;line-height:clamp(22px,calc(22px + (100vw - 390px) * .02646),32px)}
-  .work{margin-top:clamp(122px,calc(122px + (100vw - 390px) * 0.15344),180px)}
+  .work,.pets{margin-top:clamp(122px,calc(122px + (100vw - 390px) * 0.15344),180px)}
   .work__sub{margin-top:22px;line-height:clamp(21px,calc(21px + (100vw - 390px) * .00794),24px)}
   .cv{margin-top:32px}
   .work__sub{max-width:560px}
