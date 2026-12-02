@@ -149,3 +149,36 @@
 .case-body--text{margin-top:72px}
 @media (max-width:959px){.case-body--text{margin-top:48px}}
 @media (max-width:480px){.case-body--text{margin-top:40px}}
+
+/* ---------- Страница пет-проекта с обложкой («Онлайн-радио», макет Case_1440 с каруселями) ---------- */
+.case-head--c .case-title{font-size:calc(var(--fs-h1)*80/74);line-height:1;letter-spacing:0}   /* в макете заголовок 80 px без сжатия */
+.case-head--c .case-lead{max-width:460px}                               /* лид в две строки, как в макете */
+.case-hero--c{width:var(--case-w)}                                     /* обложка по ширине контейнера (1184), а не шире него на 40 */
+.case-hero--c .case-hero__frame{aspect-ratio:var(--ar,1184/633)}
+
+.case-body--rich .sec p+p{margin-top:16px}                              /* между абзацами 16, а не 12 */
+.case-body--rich .sec__h+p{margin-top:15px}
+.case-body--rich .sec__h+.fig,.case-body--rich .sec__h+.slider{margin-top:31px}   /* от заголовка до картинки 31, а не 16 */
+
+/* карусели: квадратные слайды 304, зазор 16 (без подписей); мерч — товары на прозрачном фоне, ширина слайда у каждого своя */
+.slider--sq,.slider--merch{--slide-w:min(304px,calc(100vw - var(--pad)*2 - 28px));--slide-gap:16px}   /* на узком экране слайд чуть уже колонки, справа виден край следующего */
+.slider--sq{margin-top:57px}                                            /* от подписи картинки выше до карусели ≈ 93 (в макете), поэтому не 31 */
+.slider--sq .slider__ctrl{margin-top:33px}                              /* от слайдов до полосок и стрелок ≈ 49–51 */
+.case-body--rich .slider__ctrl{flex-direction:row-reverse}              /* в макете стрелки слева, полоски справа */
+.slider--merch{--slide-gap:0px}
+.slider--merch .slide{flex:0 0 min(var(--sw),calc(100vw - var(--pad)*2 - 28px));width:min(var(--sw),calc(100vw - var(--pad)*2 - 28px))}
+.slider--merch .slide__frame{aspect-ratio:var(--sar);background:none;border-radius:0}
+
+/* «Другие пет-проекты»: одна карточка на всю колонку 624, обложка 600×320 */
+.more--pets .h2{padding-inline:var(--pad)}
+.more--pets .more__grid{grid-template-columns:minmax(0,1fr)}
+.more--pets .card__media{aspect-ratio:15/8}
+
+@media (min-width:960px){
+  .more--pets+.about{margin-top:calc(var(--gap-about) + 40px)}   /* до «Обо мне» на 36 больше, чем у кейсов (макет) */
+  /* карусель идёт от колонки текста до правого края окна (в --case-w процент считался бы от колонки, а не окна) */
+  .case-body--rich .slider{--col-left:calc((100vw - min(1184px,100vw - var(--pad)*2))/2 + var(--nav-w) + var(--nav-gap))}
+  /* одиночная картинка шире колонки текста (как слайд): 700, но не дальше правого поля страницы */
+  .case-body--rich{--col-left:calc((100vw - var(--case-w))/2 + var(--nav-w) + var(--nav-gap))}
+  .case-body--rich .fig{width:min(var(--slide-w),calc(100vw - var(--col-left) - var(--pad)))}
+}

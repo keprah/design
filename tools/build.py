@@ -49,6 +49,16 @@ PET_COVERS = {"sampler": "cover_sampler", "radio": "cover_radio"}
 for _k in PET_COVERS.values():
     DIM[_k + "_s"] = (1572, 960)
     LOCAL.add(_k + "_s")
+# картинки страницы «Онлайн-радио» (из макета Case_1440 и PDF каруселей; лежат в репозитории, запасного адреса нет):
+#   radio_hero — обложка 1184×633, radio_studio / sc / ig / site — рамки 700×467 (3:2), radio_ill1–4 и radio_ann1–7 — квадраты 304,
+#   radio_merch1–6 — товары на прозрачном фоне, рендер 2× (в CSS-пикселях вдвое меньше: ширина слайда = ширина файла / 2, высота 362)
+RADIO_IMG = {"radio_hero": (2368, 1266), "radio_studio": (918, 612), "radio_sc": (1400, 933), "radio_ig": (1400, 934), "radio_site": (1400, 933),
+             "radio_merch1": (746, 724), "radio_merch2": (830, 724), "radio_merch3": (740, 724),
+             "radio_merch4": (656, 724), "radio_merch5": (656, 724), "radio_merch6": (608, 724)}
+RADIO_IMG.update({f"radio_ill{i}": (912, 912) for i in range(1, 5)})
+RADIO_IMG.update({f"radio_ann{i}": (912, 912) for i in range(1, 8)})
+DIM.update(RADIO_IMG)
+LOCAL.update(RADIO_IMG)
 
 ORDER =["crm", "dashboard", "tourism", "design-system", "restaurant"]   # в портфолио только эти пять кейсов (те же, что на главной)
 SLUG = {"crm": "sales-crm", "dashboard": "financial-dashboard", "tourism": "travel-website",
@@ -87,7 +97,7 @@ T = {
         pets_aria="Side projects", pets_h="Side projects",
         pets_sub='In my free time I develop my skills and try<br class="br-d"> new tools and approaches in my work.',
         contacts="Contacts", book="Book a call", close="Close",
-        more="Other cases", type="Type", website="Website", nda="Confidentiality",
+        more="Other cases", more_pets="Other side projects", type="Type", website="Website", nda="Confidentiality",
         before="Before", after="After", nav_aria="Case sections", prev="Previous slide", next="Next slide", slide="Slide",
         lang_en="English", lang_ru="Русский",
     ),
@@ -117,7 +127,7 @@ T = {
         pets_aria="Пет-проекты", pets_h="Пет-проекты",
         pets_sub='В свободное время развиваю<br class="br-m"> навыки, тестирую новые<br class="br-d br-t"> инструменты<br class="br-m"> и подходы в работе.',
         contacts="Контакты", book="Записаться на звонок", close="Закрыть",
-        more="Другие кейсы", type="Тип", website="Сайт", nda="Ограничения публикации",
+        more="Другие кейсы", more_pets="Другие пет-проекты", type="Тип", website="Сайт", nda="Ограничения публикации",
         before="Было", after="Стало", nav_aria="Разделы кейса", prev="Предыдущий слайд", next="Следующий слайд", slide="Слайд",
         lang_en="English", lang_ru="Русский",
     ),
@@ -198,19 +208,33 @@ X_SVG = '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width
 
 
 def figure_html(fig, p):
-    k, c = fig["k"], fig["c"]
+    """fig: k — картинка, c — подпись (она же alt), alt — свой alt (если подписи нет)"""
+    k, c = fig["k"], fig.get("c", "")
+    alt = fig.get("alt", c)
+    cap = f"<figcaption>{esc(c)}</figcaption>" if c else ""
     return (f'<figure class="fig" style="--ar:{ratio([k])}">'
-            f'<div class="fig__frame">{img_tag(k, c, p)}</div><figcaption>{esc(c)}</figcaption></figure>')
+            f'<div class="fig__frame">{img_tag(k, alt, p)}</div>{cap}</figure>')
+
+
+def slide_html(f, p, style):
+    """слайд карусели; style первого fig: "" — слайд 700 с подписью (кейсы), "sq" — квадрат 304, "merch" — товар на прозрачном фоне"""
+    c = f.get("c", "")
+    cap = f"<figcaption>{esc(c)}</figcaption>" if c else ""
+    st = ""
+    if style == "merch":     # ширина слайда = ширина файла (рендер 2×) / 2; высота у всех одна
+        w, h = DIM[f["k"]]
+        st = f' style="--sw:{w / 2:g}px;--sar:{w}/{h}"'
+    return (f'<figure class="slide"{st}><div class="slide__frame">{img_tag(f["k"], f.get("alt", c), p)}</div>{cap}</figure>')
 
 
 def slider_html(figs, label, p, L):
     keys = [f["k"] for f in figs]
-    slides = "".join(
-        f'<figure class="slide"><div class="slide__frame">{img_tag(f["k"], f["c"], p)}</div><figcaption>{esc(f["c"])}</figcaption></figure>'
-        for f in figs)
+    style = figs[0].get("s", "")
+    slides = "".join(slide_html(f, p, style) for f in figs)
     bars = "".join(f'<button type="button" aria-label="{L["slide"]} {i + 1}" aria-current="{"true" if i == 0 else "false"}"></button>'
                    for i in range(len(figs)))
-    return (f'<div class="slider" data-slider style="--ar:{ratio(keys)}" role="group" aria-roledescription="carousel" aria-label="{esc(label)}">'
+    cls = "slider" + (f" slider--{style}" if style else "")
+    return (f'<div class="{cls}" data-slider style="--ar:{ratio(keys)}" role="group" aria-roledescription="carousel" aria-label="{esc(label)}">'
             f'<div class="slider__track" tabindex="0">{slides}</div>'
             f'<div class="slider__ctrl"><div class="slider__bars">{bars}</div>'
             f'<div class="slider__arrows"><button class="arrow" type="button" data-prev aria-label="{L["prev"]}">{CHEV_L}</button>'
@@ -228,7 +252,7 @@ def block_html(blocks, label, p, L):
         b = blocks[i]
         if b["t"] == "fig":
             j = i
-            while j < len(blocks) and blocks[j]["t"] == "fig":
+            while j < len(blocks) and blocks[j]["t"] == "fig" and blocks[j].get("s", "") == b.get("s", ""):   # другая карусель (поле s) — отдельная группа
                 j += 1
             figs = blocks[i:j]
             out.append(figure_html(figs[0], p) if len(figs) == 1 else slider_html(figs, label, p, L))
@@ -249,7 +273,7 @@ def sections_html(blocks, p, L):
     secs, cur = [], None
     for b in blocks:
         if b["t"] == "h":
-            cur = {"h": b["v"], "blocks": []}
+            cur = {"h": b["v"], "nav": b.get("nav", b["v"]), "blocks": []}     # nav — короткое название пункта меню, если оно не совпадает с заголовком
             secs.append(cur)
         elif cur is not None:
             cur["blocks"].append(b)
@@ -260,7 +284,7 @@ def sections_html(blocks, p, L):
         while sid in used:
             sid = f"{base}-{n}"; n += 1
         used.add(sid)
-        nav.append((sid, s["h"]))
+        nav.append((sid, s["nav"]))
         out.append(f'<section class="sec" id="{sid}"><h2 class="sec__h">{esc(s["h"])}</h2>'
                    f'{block_html(s["blocks"], s["h"], p, L)}</section>')
     return "".join(out), nav
@@ -347,7 +371,7 @@ def strip_br(text, drop=("br-t", "br-m")):
     return re.sub(r'<br class="([^"]*)">', f, text)
 
 
-def about_html(L, p, kind="home"):
+def about_html(L, p, kind="home", loc=True):
     # переносы br-t / br-m сняты с макетов главной (текст 15 px, Light); на страницах кейсов у блока другой кегль —
     # там на планшете и мобильном текст переносится сам
     text = strip_br(L["about_text"]) if kind == "case" else L["about_text"]
@@ -355,10 +379,7 @@ def about_html(L, p, kind="home"):
   <!-- ============ About me ============ -->
   <section class="about" id="contacts">
     <h2 class="h2">{esc(L["about_h"])}</h2>
-    <p class="about__loc">
-      {PIN_SVG}
-      {esc(L["loc"])}
-    </p>
+    {f'<p class="about__loc">{PIN_SVG}{esc(L["loc"])}</p>' if loc else ""}
     <p class="about__text">{text}</p>
 
     <h3 class="about__h3">{esc(L["contacts"])}</h3>
@@ -402,8 +423,8 @@ def footer_html(L, kind, slug):
 """
 
 
-def tail_html(L, kind, slug, p):
-    return about_html(L, p, kind) + "\n</main>\n" + footer_html(L, kind, slug) + modal_html(L, p) + "\n</body>\n</html>\n"
+def tail_html(L, kind, slug, p, loc=True):
+    return about_html(L, p, kind, loc) + "\n</main>\n" + footer_html(L, kind, slug) + modal_html(L, p) + "\n</body>\n</html>\n"
 
 
 # ---------------------------------------------------------------------------------------------
@@ -477,42 +498,60 @@ PET_BR = {
 }
 
 
-def pet_card_html(pid, L, p):
+def pet_card_html(pid, L, p, href=None):
     lang = L["lang"]
     c = next(c for c in PET_DATA[lang] if c["id"] == pid)
     text, alt = PET_TXT[lang][pid]
     text_html = PET_BR.get(lang, {}).get(pid) or esc(text)
-    return (f'<li><a class="card" href="cases/{PET_SLUG[pid]}.html"><span class="card__media">{img_tag(PET_COVERS[pid] + "_s", alt, p)}</span>'
+    href = href or f"cases/{PET_SLUG[pid]}.html"      # на главной — из корня; на страницах пет-проектов передаётся ссылка рядом
+    return (f'<li><a class="card" href="{href}"><span class="card__media">{img_tag(PET_COVERS[pid] + "_s", alt, p)}</span>'
             f'<span class="card__body"><span class="card__title">{esc(c["title"])}</span>'
             f'<span class="card__text">{text_html}</span></span></a></li>')
 
 
+def pets_more_html(pid, L, p):
+    """«Другие пет-проекты» под страницей пет-проекта с обложкой (кейсов здесь нет)"""
+    others = [o for o in PETS if o != pid]
+    h = esc(L["more_pets"]).replace("пет-проекты", '<span class="nw">пет-проекты</span>')    # не рвём слово по дефису
+    return (f'<section class="more more--pets" aria-label="{esc(L["more_pets"])}"><h2 class="h2">{h}</h2>'
+            '<ul class="more__grid">' + "".join(pet_card_html(o, L, p, f"{PET_SLUG[o]}.html") for o in others) + "</ul></section>")
+
+
 def build_pet(pid, lang):
-    """страница пет-проекта: заголовок, описание, факты и разделы — только текст; «Других кейсов» нет"""
+    """страница пет-проекта. Без поля hero — только текст (заголовок, описание, факты, разделы), с hero — как страница кейса:
+       обложка, меню, разделы с картинками и каруселями, без блока фактов; внизу «Другие пет-проекты». Ссылок на кейсы нет."""
     L = T[lang]
     c = next(c for c in PET_DATA[lang] if c["id"] == pid)
     slug = PET_SLUG[pid]
     p = pre(lang, "case")
+    hero = c.get("hero")
     secs, nav = sections_html(list(c["blocks"]), p, L)
     page = head_html(L, "case", f'{c["title"]} · {L["title_suffix"]}', c["lead"], p)
     page += header_html(L, "case", slug, p)
+    hero_html = ""
+    if hero:
+        hero_html = f"""
+  <figure class="case-hero case-hero--c" style="--ar:{ratio([hero["k"]])}">
+    <div class="case-hero__frame">{img_tag(hero["k"], hero["alt"], p, eager=True)}</div>
+  </figure>
+"""
     page += f"""
 <main id="top">
 
-  <header class="case-head">
-    <h1 class="case-title">{esc(c["title"])}</h1>
+  <header class="case-head{" case-head--c" if hero else ""}">
+    <h1 class="case-title">{esc(c.get("h1", c["title"]))}</h1>
     <p class="case-lead">{esc(c["lead"])}</p>
   </header>
-
-  <div class="case-body case-body--text">
+{hero_html}
+  <div class="case-body{" case-body--rich" if hero else " case-body--text"}">
     <nav class="case-nav" aria-label="{esc(L["nav_aria"])}"><ul>{''.join(f'<li><a href="#{i}">{esc(t)}</a></li>' for i, t in nav)}</ul></nav>
     <div class="case-content">
-      {facts_html(c, L)}
+      {"" if hero else facts_html(c, L)}
       {secs}
     </div>
   </div>
-"""
-    page += tail_html(L, "case", slug, p)
+{pets_more_html(pid, L, p) if hero else ""}"""
+    page += tail_html(L, "case", slug, p, loc=not hero)   # в макете страницы с обложкой строки с городом в «Обо мне» нет
     out = os.path.join(ROOT, "ru" if lang == "ru" else "", "cases")
     os.makedirs(out, exist_ok=True)
     open(os.path.join(out, slug + ".html"), "w", encoding="utf-8").write(page)

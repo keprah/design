@@ -73,34 +73,12 @@
   {
     "id": "radio",
     "title": "Online radio",
-    "kind": [
-      "Side project",
-      "Branding and website"
-    ],
-    "lead": "Tape Town is an online radio station. I developed its branding, website and graphics for social media and streaming platforms.",
-    "meta": [
-      [
-        "Role",
-        "Branding, website design and build, social media graphics"
-      ]
-    ],
-    "links": [
-      {
-        "k": "Website",
-        "label": "tapetown.live",
-        "href": "https://tapetown.live/"
-      },
-      {
-        "k": "Instagram",
-        "label": "@tapetown.live",
-        "href": "https://www.instagram.com/tapetown.live/"
-      },
-      {
-        "k": "SoundCloud",
-        "label": "tapetownlive",
-        "href": "https://soundcloud.com/tapetownlive"
-      }
-    ],
+    "h1": "Online radio",
+    "lead": "Developed the branding, website and graphic materials for social media and streaming platforms",
+    "hero": {
+      "k": "radio_hero",
+      "alt": "Tape Town online radio on a smartphone screen"
+    },
     "blocks": [
       {
         "t": "h",
@@ -108,25 +86,162 @@
       },
       {
         "t": "p",
-        "v": "Tape Town is an online radio station I run with a friend. I've been making music since 2013, so it's one of the most meaningful personal projects for me."
+        "v": "Tapetown is a broadcasting platform that airs its shows on the station's website and on streaming platforms. Big broadcasts from many corners of the world, from the capitals of major countries and from our own boundless homeland. Guest artists with exclusive sets, experiments with analog gear and plenty more that an inquisitive mind and enthusiasm can get their hands on."
       },
       {
         "t": "p",
-        "v": "The website is built around the player: the main screen shows what's playing now and what's next, with Radio, Video and About sections alongside."
+        "v": "In reality it is a very in-depth project, and it matters a great deal for Kaliningrad, because putting an idea like this into practice takes a lot. Hard work and love, at the very least."
+      },
+      {
+        "t": "fig",
+        "k": "radio_studio",
+        "c": "Live broadcast from the radio studio"
       },
       {
         "t": "h",
-        "v": "What I made"
+        "v": "My role"
       },
       {
-        "t": "ul",
-        "v": [
-          "Logo and brand identity.",
-          "Template for broadcast announcements.",
-          "Illustrations.",
-          "Website design and build.",
-          "Design for social media and streaming platform pages."
-        ]
+        "t": "p",
+        "v": "I am the project's designer: everything related to design was my responsibility. I also curated the project: I arranged things with the artists, ran the broadcast schedule and handled the technical side."
+      },
+      {
+        "t": "p",
+        "v": "I developed the visual identity and graphic elements, and designed the project's positioning and presentation on social media and streaming platforms. Wherever a listener, an artist or anyone interested comes into contact with the project, I designed the graphics."
+      },
+      {
+        "t": "h",
+        "v": "Social media and streaming"
+      },
+      {
+        "t": "fig",
+        "k": "radio_sc",
+        "c": "SoundCloud"
+      },
+      {
+        "t": "fig",
+        "k": "radio_ill1",
+        "alt": "Tapetown Radio illustration, 1 of 4",
+        "s": "sq"
+      },
+      {
+        "t": "fig",
+        "k": "radio_ill2",
+        "alt": "Tapetown Radio illustration, 2 of 4",
+        "s": "sq"
+      },
+      {
+        "t": "fig",
+        "k": "radio_ill3",
+        "alt": "Tapetown Radio illustration, 3 of 4",
+        "s": "sq"
+      },
+      {
+        "t": "fig",
+        "k": "radio_ill4",
+        "alt": "Tapetown Radio illustration, 4 of 4",
+        "s": "sq"
+      },
+      {
+        "t": "h",
+        "v": "Announcement illustrations",
+        "nav": "Illustrations"
+      },
+      {
+        "t": "fig",
+        "k": "radio_ig",
+        "c": "Instagram"
+      },
+      {
+        "t": "fig",
+        "k": "radio_ann1",
+        "alt": "Broadcast announcement: Thriwax, January 27",
+        "s": "sq"
+      },
+      {
+        "t": "fig",
+        "k": "radio_ann2",
+        "alt": "Broadcast announcement: Timbol, Heidebrecht, Robot R2, July 9",
+        "s": "sq"
+      },
+      {
+        "t": "fig",
+        "k": "radio_ann3",
+        "alt": "Broadcast announcement: Kanazawa Fm, Shine Grooves, Rewired, September 25",
+        "s": "sq"
+      },
+      {
+        "t": "fig",
+        "k": "radio_ann4",
+        "alt": "Broadcast announcement: Rutz, Excpt, Keprah, Szdåt, Asiriunh, July 22",
+        "s": "sq"
+      },
+      {
+        "t": "fig",
+        "k": "radio_ann5",
+        "alt": "Broadcast announcement: Second.grain, Only Love, April 29",
+        "s": "sq"
+      },
+      {
+        "t": "fig",
+        "k": "radio_ann6",
+        "alt": "Broadcast announcement: DUB FIELD w/ Bolshedub Soundsystem, September 20",
+        "s": "sq"
+      },
+      {
+        "t": "fig",
+        "k": "radio_ann7",
+        "alt": "Broadcast announcement: DUB FIELD w/ Big Roba Soundsystem, June 16",
+        "s": "sq"
+      },
+      {
+        "t": "h",
+        "v": "Website"
+      },
+      {
+        "t": "fig",
+        "k": "radio_site",
+        "c": "Desktop version of the tapetown.live website"
+      },
+      {
+        "t": "h",
+        "v": "Merch"
+      },
+      {
+        "t": "fig",
+        "k": "radio_merch1",
+        "alt": "Light blue T-shirt with flowers and the Tapetown Radio wordmark",
+        "s": "merch"
+      },
+      {
+        "t": "fig",
+        "k": "radio_merch2",
+        "alt": "Long-sleeve shirt with an illustration and Tapetown on the sleeve",
+        "s": "merch"
+      },
+      {
+        "t": "fig",
+        "k": "radio_merch3",
+        "alt": "Black Support your local broke hoodie",
+        "s": "merch"
+      },
+      {
+        "t": "fig",
+        "k": "radio_merch4",
+        "alt": "White T-shirt with blue graffiti lettering",
+        "s": "merch"
+      },
+      {
+        "t": "fig",
+        "k": "radio_merch5",
+        "alt": "Black T-shirt with an ear graphic",
+        "s": "merch"
+      },
+      {
+        "t": "fig",
+        "k": "radio_merch6",
+        "alt": "Black Junglist Original Badman T-shirt",
+        "s": "merch"
       }
     ]
   }
