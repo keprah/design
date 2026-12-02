@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website for a restaurant · Ilya Andreev</title>
+<meta name="description" content="Designed a restaurant website with an unconventional two-part desktop layout, built around two key actions: ordering delivery and booking a table.">
+<link rel="preload" href="../fonts/geist-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/geist-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/playfair-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../case.css">
+<script src="../site.js"></script>
+<script src="../case.js"></script>
+</head>
+<body class="case-page">
+
+<header class="header">
+  <div class="header__in">
+    <a class="brand" href="../index.html" aria-label="Ilya Andreev — home">
+      <span class="avatar" aria-hidden="true">IA<i class="avatar__dot"></i></span>
+      <span class="brand__name">Ilya Andreev</span>
+    </a>
+    <div class="header__actions">
+      <a class="btn" href="#contacts" data-contact>Get in touch</a>
+      <div class="langmenu">
+        <button class="flag" type="button" aria-label="Language: English" aria-haspopup="true" aria-expanded="false" aria-controls="langpop"><img src="../assets/flag-gb.png" width="20" height="20" alt=""></button>
+        <div class="langpop" id="langpop" hidden>
+          <a href="../cases/restaurant-website.html" lang="en" hreflang="en" aria-current="true"><img src="../assets/flag-gb.png" width="20" height="20" alt="">English</a>
+          <a href="../ru/cases/restaurant-website.html" lang="ru" hreflang="ru"><img src="../assets/flag-ru.png" width="20" height="20" alt="">Русский</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <header class="case-head">
+    <h1 class="case-title">Restaurant website</h1>
+    <p class="case-lead">Designed a restaurant website with an unconventional two-part desktop layout, built around two key actions: ordering delivery and booking a table.</p>
+  </header>
+
+  <figure class="case-hero" style="--ar:2400/1600">
+    <div class="case-hero__frame"><img src="../assets/cases/cover_restaurant.webp" width="2400" height="1600" alt="Restaurant website on a tablet" fetchpriority="high"></div>
+  </figure>
+
+  <div class="case-body">
+    <nav class="case-nav" aria-label="Case sections"><ul><li><a href="#about-the-project">About the project</a></li><li><a href="#the-task">The task</a></li><li><a href="#concept">Concept</a></li><li><a href="#why-it-works">Why it works</a></li><li><a href="#responsive-versions">Responsive versions</a></li><li><a href="#process">Process</a></li></ul></nav>
+    <div class="case-content">
+      <dl class="facts"><div class="facts__row"><dt>Type</dt><dd>Website · Brasserie 2.0</dd></div><div class="facts__row"><dt>Role</dt><dd>Design and concept: visual direction, page structure, user focus, responsive versions, preparing mockups for the build</dd></div><div class="facts__row"><dt>Client</dt><dd>Brasserie 2.0, a restaurant from the team behind the Lambic chain</dd></div><div class="facts__row"><dt>Result</dt><dd>The site went live and was featured in a selection of the best websites built on Tilda</dd></div><div class="facts__row"><dt>Website</dt><dd><a href="https://brasserie.ru/" target="_blank" rel="noopener">brasserie.ru ↗</a></dd></div></dl>
+      <section class="sec" id="about-the-project"><h2 class="sec__h">About the project</h2><p>The new restaurant needed a website that would convey the atmosphere of the space before anyone set foot inside: through visuals, page structure, movement between content and constant access to key actions.</p><p>Unlike typical restaurant sites, where users scroll through blocks of menu, interior, contacts and forms one after another, this interface needed to be more expressive and memorable, without making development harder.</p></section><section class="sec" id="the-task"><h2 class="sec__h">The task</h2><ul><li>create a site that stands out visually from typical restaurant websites;</li><li>convey the character and atmosphere of the place through the structure of the interface;</li><li>focus users on two main actions: ordering delivery and booking a table;</li><li>keep the responsive versions simple and cost-effective to build;</li><li>deliver a design that could be assembled quickly on Tilda without unnecessary technical complexity.</li></ul></section><section class="sec" id="concept"><h2 class="sec__h">Concept</h2><p>The core idea was built not around a decorative trick but around the page structure. On desktop the screen is split in two: the left side is a fixed visual area with a photo or video of the restaurant and always-available key actions; the right side scrolls, with text, descriptions and additional content.</p><p>This combines the emotional and the functional goals: users read about the restaurant while always seeing its visual identity, and can jump to booking or ordering at any moment.</p><figure class="fig" style="--ar:880/495"><div class="fig__frame"><img src="../assets/cases/res_anim.webp" data-remote="https://keprah.github.io/portfolio/assets/img/res_anim.webp" width="880" height="495" alt="How the two-part layout behaves on scroll" loading="lazy" decoding="async"></div><figcaption>How the two-part layout behaves on scroll</figcaption></figure></section><section class="sec" id="why-it-works"><h2 class="sec__h">Why it works</h2><p>Key actions never get lost while scrolling and stay available throughout the page, and the visual side isn’t a separate decorative block: it accompanies the content the whole way.</p><p>User focus stays within a simple two-part structure: the site looks unusual for the restaurant category but remains clear and easy to use.</p><figure class="fig" style="--ar:1500/1005"><div class="fig__frame"><img src="../assets/cases/res_concept.webp" data-remote="https://keprah.github.io/portfolio/assets/img/res_concept.webp" width="1500" height="1005" alt="Design concept: typography, photography and illustration" loading="lazy" decoding="async"></div><figcaption>Design concept: typography, photography and illustration</figcaption></figure></section><section class="sec" id="responsive-versions"><h2 class="sec__h">Responsive versions</h2><p>The desktop structure made the responsive versions easier. Instead of designing several fundamentally different layouts for each screen size, the base structure adapted to different screens:</p><ul><li>on tablet, one half of the desktop screen became the basis for a more compact layout;</li><li>on mobile, the content flowed into a sequential vertical layout;</li><li>key actions stayed visible and accessible.</li></ul><figure class="fig" style="--ar:1500/719"><div class="fig__frame"><img src="../assets/cases/res_screens.webp" data-remote="https://keprah.github.io/portfolio/assets/img/res_screens.webp" width="1500" height="719" alt="Site screens and responsive versions" loading="lazy" decoding="async"></div><figcaption>Site screens and responsive versions</figcaption></figure></section><section class="sec" id="process"><h2 class="sec__h">Process</h2><ul><li>Explored several options for the site’s visual and structural approach.</li><li>Developed the two-part desktop concept.</li><li>Planned the placement of the key actions: delivery and booking.</li><li>Built the structure of content blocks and visual accents.</li><li>Designed the responsive versions on a single underlying logic.</li><li>Prepared mockups for handoff to the Tilda build.</li></ul><figure class="fig" style="--ar:1500/579"><div class="fig__frame"><img src="../assets/cases/res_variants.webp" data-remote="https://keprah.github.io/portfolio/assets/img/res_variants.webp" width="1500" height="579" alt="Three presentation concepts the final direction was chosen from" loading="lazy" decoding="async"></div><figcaption>Three presentation concepts the final direction was chosen from</figcaption></figure></section>
+    </div>
+  </div>
+
+  <section class="more" aria-label="Other cases"><h2 class="h2">Other cases</h2><ul class="more__grid"><li><a class="card" href="sales-crm.html"><span class="card__media"><img src="../assets/cases/cover_crm_s.webp" width="1200" height="800" alt="Sales CRM: meeting schedule on a tablet" loading="lazy" decoding="async"></span><span class="card__body"><span class="card__title">Sales CRM</span><span class="card__text">Internal sales tool from lead intake to offers and financial calculations.</span></span></a></li><li><a class="card" href="financial-dashboard.html"><span class="card__media"><img src="../assets/cases/cover_dashboard_s.webp" width="1200" height="800" alt="Financial monitoring dashboard on a monitor" loading="lazy" decoding="async"></span><span class="card__body"><span class="card__title">Financial dashboard</span><span class="card__text">Financial monitoring tool, unifying plan vs. actual data, periods and versions.</span></span></a></li><li><a class="card" href="travel-website.html"><span class="card__media"><img src="../assets/cases/cover_tourism_s.webp" width="1200" height="800" alt="Travel company website: Lake Baikal page on a monitor" loading="lazy" decoding="async"></span><span class="card__body"><span class="card__title">Travel company website</span><span class="card__text">Rebuilt the information architecture, developed the design concept and 30+ responsive layouts.</span></span></a></li><li><a class="card" href="design-system.html"><span class="card__media"><img src="../assets/cases/cover_delivery_s.webp" width="1200" height="800" alt="Delivery app: cart screen on a phone" loading="lazy" decoding="async"></span><span class="card__body"><span class="card__title">Delivery service</span><span class="card__text">Migrated SaaS delivery storefronts to components and variables.</span></span></a></li></ul></section>
+
+  <!-- ============ About me ============ -->
+  <section class="about" id="contacts">
+    <h2 class="h2">About me</h2>
+    <p class="about__loc">
+      <svg width="16" height="20" viewBox="0 0 16 20" aria-hidden="true"><path transform="translate(1 0) scale(.875 1)" fill="currentColor" d="M8 0C3.6 0 0 3.5 0 7.9c0 5.4 6.4 11.4 7.2 12 .5.4 1.1.4 1.6 0C9.6 19.3 16 13.3 16 7.9 16 3.5 12.4 0 8 0zm0 11a3.1 3.1 0 110-6.2A3.1 3.1 0 018 11z"/></svg>
+      Tbilisi, Georgia
+    </p>
+    <p class="about__text">My name is Ilya. I'm a product designer specializing in enterprise systems (B2E/B2B)<br class="br-d"> and UX design of complex, <span class="nw">data-heavy</span> interfaces<br class="br-d"> that help employees work faster and make fewer mistakes.</p>
+
+    <h3 class="about__h3">Contacts</h3>
+    <a class="mail" href="mailto:lifespacezero@gmail.com">
+      <svg width="20" height="16" viewBox="0 0 20 16" aria-hidden="true"><path fill="currentColor" d="M2 0h16a2 2 0 012 2v.5l-10 6.4L0 2.5V2a2 2 0 012-2zM0 5l9.5 6a1 1 0 001 0L20 5v9a2 2 0 01-2 2H2a2 2 0 01-2-2z"/></svg>
+      lifespacezero@gmail.com
+    </a>
+    <div class="links">
+      <a class="chip" href="https://t.me/ilya_nwy" target="_blank" rel="noopener"><img src="../assets/icon-telegram.png" width="24" height="24" alt="">Telegram</a>
+      <a class="chip" href="https://www.linkedin.com/in/ilya-andreev-232864255" target="_blank" rel="noopener"><img src="../assets/icon-linkedin.png" width="24" height="24" alt="">LinkedIn</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer__in">
+    <span>© 2026</span>
+    <span class="lang"><a href="../cases/restaurant-website.html" lang="en" hreflang="en" aria-current="true">EN</a> / <a href="../ru/cases/restaurant-website.html" lang="ru" hreflang="ru">RU</a></span>
+  </div>
+</footer>
+
+<dialog class="modal" id="contact-modal" aria-labelledby="contact-title">
+  <button class="modal__close" type="button" data-modal-close aria-label="Close"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M.75.75l12.5 12.5M13.25.75L.75 13.25"/></svg></button>
+  <h2 class="modal__title" id="contact-title">Contacts</h2>
+  <a class="mail" href="mailto:lifespacezero@gmail.com"><svg width="20" height="16" viewBox="0 0 20 16" aria-hidden="true"><path fill="currentColor" d="M2 0h16a2 2 0 012 2v.5l-10 6.4L0 2.5V2a2 2 0 012-2zM0 5l9.5 6a1 1 0 001 0L20 5v9a2 2 0 01-2 2H2a2 2 0 01-2-2z"/></svg>lifespacezero@gmail.com</a>
+  <div class="links">
+    <a class="chip" href="https://t.me/ilya_nwy" target="_blank" rel="noopener"><img src="../assets/icon-telegram.png" width="24" height="24" alt="">Telegram</a>
+      <a class="chip" href="https://www.linkedin.com/in/ilya-andreev-232864255" target="_blank" rel="noopener"><img src="../assets/icon-linkedin.png" width="24" height="24" alt="">LinkedIn</a>
+  </div>
+  <a class="modal__cta" href="https://calendly.com/lifespacezero/30min" target="_blank" rel="noopener">Book a call</a>
+</dialog>
+
+</body>
+</html>

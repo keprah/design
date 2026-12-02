@@ -2,7 +2,7 @@ from playwright.sync_api import sync_playwright
 import os
 SITE=os.environ.get('TEST_SITE','/tmp/site-test')
 import itertools
-EN=['index','cases/sales-crm','cases/financial-dashboard','cases/design-system']
+EN=['index','cases/sales-crm','cases/financial-dashboard','cases/design-system','cases/travel-website','cases/restaurant-website']
 PAGES=[(SITE+'/'+u+'.html','en') for u in EN]+[(SITE+'/ru/'+u+'.html','ru') for u in EN]
 WIDTHS=[1920,1440,1280,1100,1024,960,900,768,600,480,390,360,320]
 issues=[]

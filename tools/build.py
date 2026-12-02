@@ -26,19 +26,24 @@ DIM = {
     "crm_pc": (1500, 723), "crm_phone": (1500, 723), "crm_flow": (1500, 723), "crm_meet": (1408, 874),
     "fin_main": (1500, 877), "fin_sales": (1500, 877), "fin_plan": (1500, 877), "fin_anim": (1000, 562),
     "fin_proto": (1500, 895), "fin_wire": (1500, 382), "fin_layout": (1500, 723), "ds_vars": (1500, 828),
+    "res_hero": (1500, 669), "res_anim": (880, 495), "res_concept": (1500, 1005), "res_screens": (1500, 719), "res_variants": (1500, 579),
+    "tur_main": (980, 1100), "tur_ia": (1500, 825), "tur_wire": (1500, 825), "tur_mood": (1500, 844),
+    "tur_tour": (1500, 911), "tur_pc": (1424, 1100), "tur_phone": (1466, 1100),
 }
 # обложки кейсов (3:2) лежат в assets/cases/ в репозитории (из макета Home_1440): cover_*.webp 2400×1600 — заглавная
 # картинка кейса, cover_*_s.webp 1200×800 — карточка на главной и в «Других кейсах». Запасного адреса (data-remote) у них нет.
-COVERS = {"crm": "cover_crm", "dashboard": "cover_dashboard", "design-system": "cover_delivery"}
+COVERS = {"crm": "cover_crm", "dashboard": "cover_dashboard", "tourism": "cover_tourism",
+          "design-system": "cover_delivery", "restaurant": "cover_restaurant"}
 LOCAL = set()
 for _k in COVERS.values():
     DIM[_k] = (2400, 1600)
     DIM[_k + "_s"] = (1200, 800)
     LOCAL.update((_k, _k + "_s"))
 
-ORDER = ["crm", "dashboard", "design-system"]          # в портфолио только эти три кейса (те же, что на главной)
-SLUG = {"crm": "sales-crm", "dashboard": "financial-dashboard", "design-system": "design-system"}
-HOME_CARDS = ["crm", "dashboard", "design-system"]
+ORDER = ["crm", "dashboard", "tourism", "design-system", "restaurant"]   # в портфолио только эти пять кейсов (те же, что на главной)
+SLUG = {"crm": "sales-crm", "dashboard": "financial-dashboard", "tourism": "travel-website",
+        "design-system": "design-system", "restaurant": "restaurant-website"}
+HOME_CARDS = ORDER                                      # на главной: два широких кейса, под ними три
 
 # ---------------------------------------------------------------------------------------------
 #  Тексты интерфейса
@@ -111,12 +116,16 @@ CASE_TXT = {
     "en": {
         "crm": ("Sales CRM", "Internal sales tool from lead intake to offers and financial calculations.", "Sales CRM: meeting schedule on a tablet"),
         "dashboard": ("Financial dashboard", "Financial monitoring tool, unifying plan vs. actual data, periods and versions.", "Financial monitoring dashboard on a monitor"),
+        "tourism": ("Travel company website", "Rebuilt the information architecture, developed the design concept and 30+ responsive layouts.", "Travel company website: Lake Baikal page on a monitor"),
         "design-system": ("Design system", "Migrated SaaS delivery storefronts to components and variables.", "Delivery app: cart screen on a phone"),
+        "restaurant": ("Restaurant website", "Designed a website focused on delivery and table booking.", "Restaurant website on a tablet"),
     },
     "ru": {
         "crm": ("CRM для отдела продаж", "Внутренний сервис отдела продаж: от первого обращения до офферов и финансовых расчётов.", "CRM для отдела продаж: график встреч на планшете"),
         "dashboard": ("Финансовый дашборд", "Сервис финансового мониторинга: план и факт, периоды и версии данных в одном интерфейсе.", "Финансовый дашборд на мониторе"),
-        "design-system": ("Дизайн-система", "Перевод клиентских витрин SaaS-платформы доставки на компоненты и переменные.", "Приложение доставки: экран корзины на телефоне"),
+        "tourism": ("Сайт туристической компании", "Пересобрал информационную архитектуру, разработал дизайн-концепцию и более 30 адаптивных макетов.", "Сайт туристической компании: страница про Байкал на мониторе"),
+        "design-system": ("Дизайн-система", "Перевёл клиентские витрины SaaS-платформы доставки на компоненты и переменные.", "Приложение доставки: экран корзины на телефоне"),
+        "restaurant": ("Сайт для ресторана", "Спроектировал сайт с фокусом на доставку и бронированием столов.", "Сайт ресторана на планшете"),
     },
 }
 # заголовок карточки (главная и «Другие кейсы»), если он не совпадает с названием кейса
@@ -382,9 +391,11 @@ def tail_html(L, kind, slug, p):
 # ---------------------------------------------------------------------------------------------
 # ручные переносы в текстах карточек главной: ≥1232 (Home_1440) · 600–959 (Home_768) · 385–480 (Home_390)
 CARD_BR = {
-    "ru": {"crm": 'Внутренний сервис отдела продаж:<br class="br-w br-m"> от первого обращения<br class="br-t"> до офферов<br class="br-w br-m"> и финансовых расчётов.',
-           "dashboard": 'Сервис финансового мониторинга:<br class="br-w br-m"> план и факт, периоды<br class="br-t"> и версии данных<br class="br-w br-m"> в одном интерфейсе.',
-           "design-system": 'Перевод клиентских витрин SaaS-<br class="br-m">платформы<br class="br-w"> доставки<br class="br-t"> на компоненты<br class="br-m"> и переменные.'},
+    "ru": {"crm": 'Внутренний сервис отдела продаж:<br class="br-m"> от первого обращения<br class="br-w br-t"> до офферов<br class="br-m"> и финансовых расчётов.',
+           "dashboard": 'Сервис финансового мониторинга:<br class="br-m"> план и факт, периоды<br class="br-t"> и версии данных<br class="br-w br-m"> в одном интерфейсе.',
+           "tourism": 'Пересобрал информационную<br class="br-m"> архитектуру,<br class="br-w"> разработал<br class="br-t br-m"> дизайн-концепцию и более 30<br class="br-w br-m"> адаптивных макетов.',
+           "design-system": 'Перевёл клиентские витрины SaaS-<br class="br-w br-m">платформы доставки<br class="br-t"> на компоненты<br class="br-w br-m"> и переменные.',
+           "restaurant": 'Спроектировал сайт с фокусом на<br class="br-m"> доставку<br class="br-w br-t"> и бронированием столов.'},
 }
 
 
@@ -404,7 +415,7 @@ def card_html(cid, L, p, href, home=False):
 
 def more_html(cid, L, p):
     i = ORDER.index(cid)
-    others = [ORDER[(i + 1) % len(ORDER)], ORDER[(i + 2) % len(ORDER)]]
+    others = [ORDER[(i + k) % len(ORDER)] for k in range(1, len(ORDER))]     # все остальные кейсы по кругу
     return (f'<section class="more" aria-label="{esc(L["more"])}"><h2 class="h2">{esc(L["more"])}</h2>'
             '<ul class="more__grid">' + "".join(card_html(o, L, p, f"{SLUG[o]}.html") for o in others) + "</ul></section>")
 
