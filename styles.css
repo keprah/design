@@ -160,6 +160,12 @@ body.is-modal{overflow:hidden}
 .cases{width:min(var(--page-max),calc(100% - var(--pad)*2));margin:var(--gap-m) auto 0}
 .cases__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .cases__grid li{display:flex;min-width:0}
+@media (min-width:960px){   /* макет Home_1440: два широких кейса, под ними три */
+  .cases__grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .cases__grid li{grid-column:span 2}
+  .cases__grid li:nth-child(-n+2){grid-column:span 3}
+  .cases__grid li:nth-child(-n+2) .card__media{aspect-ratio:7/4}
+}
 .card{flex:1;min-width:0;display:block;padding:11px;border:1px solid var(--line);border-radius:4px;background:#fff;transition:box-shadow .45s ease}
 .card:hover{box-shadow:0 12px 32px rgba(20,28,53,.09)}   /* при наведении — только тень, рамка не меняется */
 .card__media{position:relative;display:block;aspect-ratio:3/2;border-radius:4px;overflow:hidden;background:#f1f1f1}
