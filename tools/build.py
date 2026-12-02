@@ -7,7 +7,7 @@
 
 Контент кейсов: cases_en.json / cases_ru.json (данные старого портфолио).
 """
-import json, html, os, re, sys
+import hashlib, json, html, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)   # корень репозитория (tools/ лежит внутри него)
@@ -269,6 +269,14 @@ def sections_html(blocks, p, L):
 # ---------------------------------------------------------------------------------------------
 #  Общие куски страницы
 # ---------------------------------------------------------------------------------------------
+def asset(name, p):
+    """адрес CSS/JS с версией (хеш содержимого): GitHub Pages кеширует файлы на ~10 минут, и без версии после выкладки
+    браузер мог получить новый HTML со старым styles.css — вёрстка «разъезжалась» до обновления кеша.
+    Правишь CSS/JS — запусти python3 tools/build.py, чтобы версия в HTML обновилась."""
+    v = hashlib.md5(open(os.path.join(ROOT, name), "rb").read()).hexdigest()[:8]
+    return f"{p}{name}?v={v}"
+
+
 def head_html(L, kind, title, desc, p):
     ru = L["lang"] == "ru"
     preload = "".join(f'<link rel="preload" href="{p}fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>\n'
@@ -278,8 +286,8 @@ def head_html(L, kind, title, desc, p):
     if kind != "case":  # Geist Light (300) нужен только главной
         preload += "".join(f'<link rel="preload" href="{p}fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>\n'
                            for f in (["geist-cyrillic-300-normal", "geist-latin-300-normal"] if ru else ["geist-latin-300-normal"]))
-    case_css = f'<link rel="stylesheet" href="{p}case.css">\n' if kind == "case" else ""
-    case_js = f'<script src="{p}case.js"></script>\n' if kind == "case" else ""
+    case_css = f'<link rel="stylesheet" href="{asset("case.css", p)}">\n' if kind == "case" else ""
+    case_js = f'<script src="{asset("case.js", p)}"></script>\n' if kind == "case" else ""
     return f"""<!DOCTYPE html>
 <html lang="{L["lang"]}">
 <head>
@@ -287,8 +295,8 @@ def head_html(L, kind, title, desc, p):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
-{preload}<link rel="stylesheet" href="{p}styles.css">
-{case_css}<script src="{p}site.js"></script>
+{preload}<link rel="stylesheet" href="{asset("styles.css", p)}">
+{case_css}<script src="{asset("site.js", p)}"></script>
 {case_js}</head>
 <body{' class="case-page"' if kind == "case" else ""}>
 """
