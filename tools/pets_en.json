@@ -1,0 +1,133 @@
+[
+  {
+    "id": "sampler",
+    "title": "Sampler and effects processor",
+    "kind": [
+      "Side project",
+      "iOS app"
+    ],
+    "lead": "A personal iOS app for recording, loading and playing back samples and processing them with effects in real time.",
+    "meta": [
+      [
+        "Role",
+        "Interface design, illustrations and development"
+      ],
+      [
+        "Working title",
+        "Loop 4"
+      ],
+      [
+        "Status",
+        "Working prototype, in development"
+      ]
+    ],
+    "blocks": [
+      {
+        "t": "h",
+        "v": "About the project"
+      },
+      {
+        "t": "p",
+        "v": "A personal project at the intersection of two of my interests: interfaces and music. I've been making electronic music since 2013, and this app is an instrument for working with sound right on a phone."
+      },
+      {
+        "t": "p",
+        "v": "The interface is built around live control: the key effect parameters sit on screen as large values, so they can be changed during playback."
+      },
+      {
+        "t": "h",
+        "v": "Features"
+      },
+      {
+        "t": "ul",
+        "v": [
+          "Recording samples and loading ready-made sounds.",
+          "Several sample playback modes.",
+          "Real-time sound processing with effects.",
+          "Live parameter control while playing.",
+          "Four tracks and a mixer."
+        ]
+      },
+      {
+        "t": "h",
+        "v": "Design and development"
+      },
+      {
+        "t": "p",
+        "v": "I draw the illustrations and the visual style of the interface myself."
+      },
+      {
+        "t": "p",
+        "v": "One of my development rules: projects saved in earlier versions of the app must open after every update."
+      },
+      {
+        "t": "h",
+        "v": "What's next"
+      },
+      {
+        "t": "p",
+        "v": "The core functionality is in place. The current focus is sound quality and effects with a warm, analog-like character."
+      }
+    ]
+  },
+  {
+    "id": "radio",
+    "title": "Online radio",
+    "kind": [
+      "Side project",
+      "Branding and website"
+    ],
+    "lead": "Tape Town is an online radio station. I developed its branding, website and graphics for social media and streaming platforms.",
+    "meta": [
+      [
+        "Role",
+        "Branding, website design and build, social media graphics"
+      ]
+    ],
+    "links": [
+      {
+        "k": "Website",
+        "label": "tapetown.live",
+        "href": "https://tapetown.live/"
+      },
+      {
+        "k": "Instagram",
+        "label": "@tapetown.live",
+        "href": "https://www.instagram.com/tapetown.live/"
+      },
+      {
+        "k": "SoundCloud",
+        "label": "tapetownlive",
+        "href": "https://soundcloud.com/tapetownlive"
+      }
+    ],
+    "blocks": [
+      {
+        "t": "h",
+        "v": "About the project"
+      },
+      {
+        "t": "p",
+        "v": "Tape Town is an online radio station I run with a friend. I've been making music since 2013, so it's one of the most meaningful personal projects for me."
+      },
+      {
+        "t": "p",
+        "v": "The website is built around the player: the main screen shows what's playing now and what's next, with Radio, Video and About sections alongside."
+      },
+      {
+        "t": "h",
+        "v": "What I made"
+      },
+      {
+        "t": "ul",
+        "v": [
+          "Logo and brand identity.",
+          "Template for broadcast announcements.",
+          "Illustrations.",
+          "Website design and build.",
+          "Design for social media and streaming platform pages."
+        ]
+      }
+    ]
+  }
+]

@@ -144,3 +144,8 @@
   .arrow{width:44px;height:44px}
   .facts__row{grid-template-columns:minmax(0,1fr);row-gap:2px;padding:12px 0}
 }
+
+/* ---------- Страницы пет-проектов: только текст, без обложки — блок с фактами идёт сразу под описанием ---------- */
+.case-body--text{margin-top:72px}
+@media (max-width:959px){.case-body--text{margin-top:48px}}
+@media (max-width:480px){.case-body--text{margin-top:40px}}

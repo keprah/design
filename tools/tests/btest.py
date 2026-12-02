@@ -6,7 +6,7 @@ res=[]
 def ok(name,cond,extra=''): res.append((name,bool(cond),extra)); print(('PASS' if cond else 'FAIL'),name,extra)
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--allow-file-access-from-files'])
-    for url,lang in [('index.html','en'),('cases/sales-crm.html','en'),('ru/index.html','ru'),('ru/cases/financial-dashboard.html','ru')]:
+    for url,lang in [('index.html','en'),('cases/sales-crm.html','en'),('ru/index.html','ru'),('ru/cases/financial-dashboard.html','ru'),('cases/online-radio.html','en'),('ru/cases/ios-sampler.html','ru')]:
         pg=b.new_page(viewport={'width':1440,'height':900}); errs=[]
         pg.on('pageerror',lambda e,errs=errs:errs.append(str(e)))
         pg.goto(BASE+url); pg.wait_for_timeout(300)

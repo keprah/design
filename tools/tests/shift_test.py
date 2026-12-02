@@ -4,7 +4,7 @@ SITE=os.environ.get('TEST_SITE','/tmp/site-test')
 BASE='file://'+SITE+'/'
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--allow-file-access-from-files'],ignore_default_args=['--hide-scrollbars'])
-    for url in ['index.html','ru/index.html','cases/sales-crm.html','ru/cases/design-system.html']:
+    for url in ['index.html','ru/index.html','cases/sales-crm.html','ru/cases/design-system.html','cases/ios-sampler.html','ru/cases/online-radio.html']:
         for vw in (1440,1024,390):
             pg=b.new_page(viewport={'width':vw,'height':800})
             pg.goto(BASE+url); pg.wait_for_timeout(300)
