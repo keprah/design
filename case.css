@@ -75,6 +75,14 @@
 .sec__h+.fig,.sec__h+.slider{margin-top:31px}                           /* от заголовка до картинки 31 (макет Case_1440) */
 .fig__frame,.slide__frame{position:relative;aspect-ratio:var(--ar,3/2);border-radius:4px;overflow:hidden;background:var(--hatch)}
 .fig__frame img,.slide__frame img{width:100%;height:100%;object-fit:contain;display:block}
+/* белый скриншот на белой странице: рамка 1 px (в макете у скриншота Git) */
+.fig--line .fig__frame::after{content:"";position:absolute;inset:0;border:1px solid #e7e7e7;border-radius:inherit;pointer-events:none}
+/* кадрированная картинка (скриншот Git в макете: рамка 3:2, картинка прижата к верху и обрезана снизу) */
+.fig--crop .fig__frame img{object-fit:cover;object-position:top}
+/* зацикленное видео: скругление как у экрана iPhone в макете (36 px при ширине 700 — в процентах, чтобы масштабировалось) */
+.fig--video{margin-top:32px;padding-bottom:19px}                           /* в макете от абзаца до видео 32, от подписи до следующего заголовка на 2 больше обычного */
+.fig--video .fig__frame{background:#000;border-radius:5.143%/11.13%;isolation:isolate}
+.fig--video video{width:100%;height:100%;object-fit:cover;display:block}
 .fig figcaption,.slide figcaption{margin-top:14px;font-size:16px;line-height:24px;letter-spacing:.011em;font-weight:400;color:var(--grey)}
 
 .slider{--col-left:calc((100vw - var(--case-w))/2 + var(--nav-w) + var(--nav-gap));margin-top:31px;padding-bottom:17px;margin-right:calc(var(--main-w) - (100vw - var(--col-left)))}
@@ -152,6 +160,13 @@
 .case-body--text{margin-top:72px}
 @media (max-width:959px){.case-body--text{margin-top:48px}}
 @media (max-width:480px){.case-body--text{margin-top:40px}}
+
+/* ---------- Страница «Аудио-сэмплер»: списки как в макете — без промежутков, тёмные точки 3,5 px, отступ текста 25,5 (у остальных страниц прежний вид) ---------- */
+.case-body--tight .sec p+ul{margin-top:0}
+.case-body--tight .sec ul+p,.case-body--tight .sec ul+ul{margin-top:16px}
+.case-body--tight .sec ul>li{padding-left:25.5px}
+.case-body--tight .sec ul>li+li{margin-top:0}
+.case-body--tight .sec ul>li::before{left:11px;top:10.5px;width:3.5px;height:3.5px;background:#333}
 
 /* ---------- Страница пет-проекта «Онлайн-радио» (макет Case_1440): только то, что не относится ко всем кейсам ---------- */
 .case-head--c .case-lead{max-width:460px}                               /* лид в две строки, как в макете */

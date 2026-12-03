@@ -48,6 +48,24 @@
     update();
   }
 
+  /* Зацикленные видео-иллюстрации: играют, пока видны на экране; при «уменьшить движение» остаются на постере */
+  function initVideos() {
+    var videos = Array.prototype.slice.call(document.querySelectorAll("video[data-loop]"));
+    if (!videos.length) return;
+    var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    videos.forEach(function (v) {
+      v.muted = true;                       // без этого iOS и Chrome не дают автозапуск
+      if (calm) { v.removeAttribute("autoplay"); v.pause(); }
+    });
+    if (calm) return;
+    function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }   // экономия батареи или запрет автозапуска — остаётся постер
+    if (!("IntersectionObserver" in window)) { videos.forEach(play); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) play(e.target); else e.target.pause(); });
+    }, { threshold: 0.2 });
+    videos.forEach(function (v) { io.observe(v); });
+  }
+
   /* Навигация по разделам: подсвечиваем тот, что сейчас у верха экрана */
   function initSpy() {
     var links = Array.prototype.slice.call(document.querySelectorAll(".case-nav a"));
@@ -76,5 +94,6 @@
   ready(function () {
     Array.prototype.forEach.call(document.querySelectorAll("[data-slider]"), initSlider);
     initSpy();
+    initVideos();
   });
 })();
