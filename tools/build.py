@@ -59,6 +59,12 @@ RADIO_IMG.update({f"radio_ill{i}": (912, 912) for i in range(1, 5)})
 RADIO_IMG.update({f"radio_ann{i}": (912, 912) for i in range(1, 8)})
 DIM.update(RADIO_IMG)
 LOCAL.update(RADIO_IMG)
+# картинки страницы «Аудио-сэмплер» (из макета Case_1440, лежат в репозитории): sampler_hero — обложка 1184×633 (в макете картинка 1184×945 обрезана по центру, файл уже обрезан),
+# sampler_git — скриншот репозитория 700×476 (файл 2×), sampler_reverb — зацикленное видео 1400×646 (mp4, без звука) и его постер
+SAMPLER_IMG = {"sampler_hero": (1970, 1053), "sampler_git": (1400, 952), "sampler_reverb_poster": (1400, 646)}
+DIM.update(SAMPLER_IMG)
+LOCAL.update(SAMPLER_IMG)
+VIDEO = {"sampler_reverb": (1400, 646)}                 # assets/cases/<ключ>.mp4 + <ключ>_poster.webp
 
 ORDER =["crm", "dashboard", "tourism", "design-system", "restaurant"]   # в портфолио только эти пять кейсов (те же, что на главной)
 SLUG = {"crm": "sales-crm", "dashboard": "financial-dashboard", "tourism": "travel-website",
@@ -211,8 +217,20 @@ def figure_html(fig, p):
     k, c = fig["k"], fig.get("c", "")
     alt = fig.get("alt", c)
     cap = f"<figcaption>{esc(c)}</figcaption>" if c else ""
-    return (f'<figure class="fig" style="--ar:{ratio([k])}">'
+    cls = "fig" + (" fig--line" if fig.get("line") else "") + (" fig--crop" if fig.get("crop") else "")
+    return (f'<figure class="{cls}" style="--ar:{fig.get("crop") or ratio([k])}">'
             f'<div class="fig__frame">{img_tag(k, alt, p)}</div>{cap}</figure>')
+
+
+def video_html(v, p):
+    """зацикленное видео без звука вместо картинки: автозапуск (muted + playsinline), постер — первый кадр; play/pause и prefers-reduced-motion — в case.js"""
+    k, c = v["k"], v.get("c", "")
+    w, h = VIDEO[k]
+    cap = f"<figcaption>{esc(c)}</figcaption>" if c else ""
+    return (f'<figure class="fig fig--video" style="--ar:{w}/{h}"><div class="fig__frame">'
+            f'<video data-loop autoplay muted loop playsinline preload="metadata" disablepictureinpicture width="{w}" height="{h}" '
+            f'poster="{p}assets/cases/{k}_poster.webp" role="img" aria-label="{esc(v.get("alt", c))}">'
+            f'<source src="{p}assets/cases/{k}.mp4" type="video/mp4"></video></div>{cap}</figure>')
 
 
 def slide_html(f, p, style):
@@ -240,8 +258,9 @@ def slider_html(figs, label, p, L):
             f'<button class="arrow" type="button" data-next aria-label="{L["next"]}">{CHEV_R}</button></div></div></div>')
 
 
-def ul_html(items):
-    return "<ul>" + "".join(f"<li>{esc(i)}</li>" for i in items) + "</ul>"
+def ul_html(items, after=0):
+    """after — отступ до следующего абзаца в px (если больше обычного; в макете сэмплера после первого списка 24, а не 16)"""
+    return (f'<ul style="margin-bottom:{after}px">' if after else "<ul>") + "".join(f"<li>{esc(i)}</li>" for i in items) + "</ul>"
 
 
 def block_html(blocks, label, p, L):
@@ -257,10 +276,12 @@ def block_html(blocks, label, p, L):
             out.append(figure_html(figs[0], p) if len(figs) == 1 else slider_html(figs, label, p, L))
             i = j
             continue
-        if b["t"] == "p":
-            out.append(f"<p>{esc(b['v'])}</p>")
+        if b["t"] == "video":
+            out.append(video_html(b, p))
+        elif b["t"] == "p":
+            out.append("<p>" + esc(b["v"]).replace("\n", "<br>") + "</p>")    # \n в тексте — перенос строки внутри абзаца (как в макете)
         elif b["t"] == "ul":
-            out.append(ul_html(b["v"]))
+            out.append(ul_html(b["v"], b.get("after", 0)))
         elif b["t"] == "ba":
             out.append(f'<div class="ba"><div><h3>{L["before"]}</h3>' + ul_html(b["was"]) +
                        f'</div><div><h3>{L["after"]}</h3>' + ul_html(b["now"]) + "</div></div>")
@@ -536,12 +557,12 @@ def build_pet(pid, lang):
     page += f"""
 <main id="top">
 
-  <header class="case-head{" case-head--c" if hero else ""}">
+  <header class="case-head{" case-head--c" if c.get("narrow_lead") else ""}">
     <h1 class="case-title">{esc(c.get("h1", c["title"]))}</h1>
     <p class="case-lead">{esc(c["lead"])}</p>
   </header>
 {hero_html}
-  <div class="case-body{"" if hero else " case-body--text"}">
+  <div class="case-body{"" if hero else " case-body--text"}{" case-body--tight" if c.get("tight_lists") else ""}"{f' style="--main-w:{c["main_w"]}px"' if c.get("main_w") else ""}>
     <nav class="case-nav" aria-label="{esc(L["nav_aria"])}"><ul>{''.join(f'<li><a href="#{i}">{esc(t)}</a></li>' for i, t in nav)}</ul></nav>
     <div class="case-content">
       {"" if hero else facts_html(c, L)}
