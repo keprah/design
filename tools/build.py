@@ -671,7 +671,7 @@ def build_home(lang):
   <section class="work" id="experience">
     <h2 class="h2">{esc(L["work_h"])}</h2>
     <p class="work__sub">{L["work_sub"]}</p>
-    <a class="cv" href="#" download>
+    <a class="cv" href="{p}assets/Ilya-Andreev-CV.pdf" download="Ilya-Andreev-CV.pdf">
       <img src="{p}assets/icon-doc.png" width="17" height="24" alt="">
       {esc(L["cv"])}
     </a>
