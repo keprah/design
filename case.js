@@ -91,9 +91,146 @@
     update();
   }
 
+  /* Плеер полного видео (<dialog id="video-player">): открывается кнопкой Play на обложке или ссылкой «страница#video».
+     Адрес — единственный источник правды: окно открыто ⇔ в адресе #video. Кнопка Play добавляет запись в историю,
+     поэтому «Закрыть» / Esc / «Назад» возвращают на кейс; при заходе по прямой ссылке закрытие просто убирает #video.
+     Видео подгружается только при открытии и сбрасывается при закрытии (не качаем 19 МБ зря). */
+  function initPlayer() {
+    var dlg = document.getElementById("video-player");
+    if (!dlg) return;
+    var openers = document.querySelectorAll("[data-player-open]");
+    if (typeof dlg.showModal !== "function") {                 // нет <dialog> — нет и кнопки Play
+      Array.prototype.forEach.call(openers, function (b) { b.parentNode.removeChild(b); });
+      return;
+    }
+    var HASH = "#" + (dlg.getAttribute("data-hash") || "video");
+    var SRC = dlg.getAttribute("data-src");
+    var v = dlg.querySelector("video");
+    var seek = dlg.querySelector("[data-player-seek]");
+    var cur = dlg.querySelector("[data-player-cur]");
+    var dur = dlg.querySelector("[data-player-dur]");
+    var bar = dlg.querySelector(".player__bar");
+    var barToggle = bar.querySelector("[data-player-toggle]");
+    var muteBtn = dlg.querySelector("[data-player-mute]");
+    var toggles = dlg.querySelectorAll("[data-player-toggle]");
+    var opener = null, raf = 0;
+
+    function noop() {}
+    function fmt(s) {
+      s = Math.max(0, Math.floor(s || 0));
+      var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), r = s % 60;
+      return (h ? h + ":" + (m < 10 ? "0" : "") : "") + m + ":" + (r < 10 ? "0" : "") + r;
+    }
+    function play() { var pr = v.play(); if (pr && pr.catch) pr.catch(noop); }   // со звуком без клика браузер не даст — тогда ждём Play
+    function toggle() { if (v.paused || v.ended) play(); else v.pause(); }
+    function seekBy(d) { if (isFinite(v.duration)) { v.currentTime = Math.min(v.duration, Math.max(0, v.currentTime + d)); paint(); } }
+
+    /* ползунок, время и полоска «загружено» */
+    function paint() {
+      var d = v.duration, ok = isFinite(d) && d > 0, t = v.currentTime || 0, b = 0, i;
+      if (ok) for (i = 0; i < v.buffered.length; i++) if (v.buffered.start(i) <= t + 0.1 && v.buffered.end(i) > b) b = v.buffered.end(i);
+      var p = ok ? Math.min(1, t / d) : 0;
+      seek.value = Math.round(p * 1000);
+      seek.style.setProperty("--p", p * 100 + "%");
+      seek.style.setProperty("--b", (ok ? Math.min(1, b / d) : 0) * 100 + "%");
+      cur.textContent = fmt(t);
+      dur.textContent = ok ? fmt(d) : "0:00";
+      seek.setAttribute("aria-valuetext", fmt(t) + " / " + (ok ? fmt(d) : "0:00"));
+    }
+    function tick() { paint(); raf = v.paused ? 0 : requestAnimationFrame(tick); }   // плавный ход ползунка, пока играет
+    function state() {
+      var playing = !v.paused && !v.ended;
+      dlg.classList.toggle("is-playing", playing);
+      barToggle.setAttribute("aria-label", barToggle.getAttribute(playing ? "data-label-pause" : "data-label-play"));
+      Array.prototype.forEach.call(toggles, function (b) { if (b !== barToggle) b.setAttribute("aria-label", barToggle.getAttribute("data-label-play")); });
+      if (playing && !raf) raf = requestAnimationFrame(tick);
+      paint();
+    }
+    function mutedState() {
+      dlg.classList.toggle("is-muted", v.muted);
+      muteBtn.setAttribute("aria-label", muteBtn.getAttribute(v.muted ? "data-label-unmute" : "data-label-mute"));
+    }
+    ["play", "pause", "ended", "playing"].forEach(function (ev) { v.addEventListener(ev, state); });
+    ["timeupdate", "loadedmetadata", "durationchange", "progress", "seeked"].forEach(function (ev) { v.addEventListener(ev, paint); });
+    v.addEventListener("volumechange", mutedState);
+    ["waiting", "loadstart"].forEach(function (ev) { v.addEventListener(ev, function () { if (dlg.open && !v.paused) dlg.classList.add("is-loading"); }); });
+    ["playing", "canplay", "pause", "error", "emptied"].forEach(function (ev) { v.addEventListener(ev, function () { dlg.classList.remove("is-loading"); }); });
+
+    Array.prototype.forEach.call(toggles, function (b) { b.addEventListener("click", toggle); });
+    v.addEventListener("click", toggle);
+    muteBtn.addEventListener("click", function () { v.muted = !v.muted; });
+    seek.addEventListener("input", function () {
+      if (isFinite(v.duration)) { v.currentTime = seek.value / 1000 * v.duration; paint(); }
+    });
+
+    /* открыть / закрыть окно (без правки адреса) */
+    function show() {
+      if (dlg.open) return;
+      var sbw = window.innerWidth - document.documentElement.clientWidth;      // как у модалки контактов: страница не «уезжает» без скроллбара
+      if (sbw > 0) document.body.style.paddingRight = sbw + "px";
+      document.body.classList.add("is-modal");
+      dlg.showModal();
+      v.muted = false;
+      v.preload = "metadata";
+      v.src = SRC;
+      mutedState();
+      state();
+      play();
+    }
+    function hide() {
+      if (!dlg.open) return;
+      v.pause();
+      v.removeAttribute("src");
+      v.load();                                                // обрываем загрузку и сбрасываем позицию
+      dlg.close();
+    }
+    dlg.addEventListener("close", function () {
+      document.body.classList.remove("is-modal");
+      document.body.style.paddingRight = "";
+      dlg.classList.remove("is-playing", "is-loading");
+      state();
+      if (location.hash === HASH) requestClose();                // окно закрылось само (например, второй Esc), а #video остался
+      if (opener && opener.focus) opener.focus();
+      opener = null;
+    });
+
+    /* закрытие по действию пользователя: убираем #video из адреса */
+    function requestClose() {
+      if (history.state && history.state.player) history.back();             // запись добавили мы — возвращаемся на кейс
+      else { history.replaceState(null, "", location.pathname + location.search); hide(); }   // зашли по прямой ссылке
+    }
+    function sync() { if (location.hash === HASH) show(); else hide(); }
+    window.addEventListener("popstate", sync);
+    window.addEventListener("hashchange", sync);
+
+    Array.prototype.forEach.call(openers, function (b) {
+      b.addEventListener("click", function () {
+        opener = b;
+        if (location.hash !== HASH) history.pushState({ player: 1 }, "", HASH);
+        show();
+      });
+    });
+    dlg.querySelector("[data-player-close]").addEventListener("click", requestClose);
+    dlg.addEventListener("cancel", function (e) { e.preventDefault(); requestClose(); });   // Esc
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) requestClose(); });  // клик мимо видео
+    dlg.addEventListener("keydown", function (e) {
+      var tag = e.target.tagName;
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") { if (tag === "INPUT") return; seekBy(e.key === "ArrowLeft" ? -5 : 5); e.preventDefault(); }
+      else if (e.key === "k" || e.key === "K") toggle();
+      else if (e.key === "m" || e.key === "M") v.muted = !v.muted;
+      else if (e.key === " " && tag !== "BUTTON" && tag !== "INPUT") { toggle(); e.preventDefault(); }
+    });
+
+    mutedState();
+    state();
+    if (location.hash === HASH) show();                         // зашли по ссылке «…#video»
+  }
+
   ready(function () {
     Array.prototype.forEach.call(document.querySelectorAll("[data-slider]"), initSlider);
     initSpy();
     initVideos();
+    initPlayer();
   });
 })();

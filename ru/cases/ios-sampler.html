@@ -12,9 +12,9 @@
 <link rel="preload" href="../../fonts/playfair-display-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../fonts/playfair-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../styles.css?v=ae0588d5">
-<link rel="stylesheet" href="../../case.css?v=824114ad">
+<link rel="stylesheet" href="../../case.css?v=9ac11690">
 <script src="../../site.js?v=d46257da"></script>
-<script src="../../case.js?v=c6932ccf"></script>
+<script src="../../case.js?v=826641bb"></script>
 </head>
 <body class="case-page">
 
@@ -45,8 +45,28 @@
   </header>
 
   <figure class="case-hero">
-    <div class="case-hero__frame"><img src="../../assets/cases/sampler_hero.webp" width="1970" height="1053" alt="Приложение-сэмплер на экране iPhone в руках" fetchpriority="high"></div>
+    <div class="case-hero__frame"><img src="../../assets/cases/sampler_hero.webp" width="1970" height="1053" alt="Приложение-сэмплер на экране iPhone в руках" fetchpriority="high"><button class="play-cover" type="button" data-player-open aria-haspopup="dialog" aria-controls="video-player" aria-label="Смотреть видео"><span class="play-cover__icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M8 5.6v12.8a1 1 0 0 0 1.52.85l10.4-6.4a1 1 0 0 0 0-1.7L9.52 4.75A1 1 0 0 0 8 5.6z"/></svg></span></button></div>
   </figure>
+
+  <dialog class="player" id="video-player" data-hash="video" data-src="../../assets/cases/sampler_demo.mp4" aria-label="Видео: Аудио-сэмплер">
+    <button class="player__close" type="button" data-player-close aria-label="Закрыть"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M.75.75l12.5 12.5M13.25.75L.75 13.25"/></svg></button>
+    <div class="player__box" style="--ar:1280/592;--arn:2.1622">
+      <div class="player__stage" tabindex="-1" autofocus>
+        <video class="player__video" playsinline preload="none" disablepictureinpicture width="1280" height="592" poster="../../assets/cases/sampler_demo_poster.webp"></video>
+        <span class="player__spin" aria-hidden="true"></span>
+        <button class="player__big" type="button" data-player-toggle tabindex="-1" aria-label="Воспроизвести"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M8 5.6v12.8a1 1 0 0 0 1.52.85l10.4-6.4a1 1 0 0 0 0-1.7L9.52 4.75A1 1 0 0 0 8 5.6z"/></svg></button>
+      </div>
+      <div class="player__bar">
+        <button class="player__btn" type="button" data-player-toggle aria-label="Воспроизвести" data-label-play="Воспроизвести" data-label-pause="Пауза">
+          <span class="i-play"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M8 5.6v12.8a1 1 0 0 0 1.52.85l10.4-6.4a1 1 0 0 0 0-1.7L9.52 4.75A1 1 0 0 0 8 5.6z"/></svg></span><span class="i-pause"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/></svg></span></button>
+        <span class="player__time" data-player-cur role="timer" aria-label="Время">0:00</span>
+        <input class="player__seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Перемотка" data-player-seek>
+        <span class="player__time" data-player-dur>0:00</span>
+        <button class="player__btn" type="button" data-player-mute aria-label="Выключить звук" data-label-mute="Выключить звук" data-label-unmute="Включить звук">
+          <span class="i-vol"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M4 9.5v5h3.6l4.4 3.6V5.9L7.6 9.5H4z"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M15.4 9.2a4 4 0 0 1 0 5.6M17.6 6.8a7.4 7.4 0 0 1 0 10.4"/></svg></span><span class="i-muted"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M4 9.5v5h3.6l4.4 3.6V5.9L7.6 9.5H4z"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M15.6 9.6l4.8 4.8M20.4 9.6l-4.8 4.8"/></svg></span></button>
+      </div>
+    </div>
+  </dialog>
 
   <div class="case-body case-body--tight" style="--main-w:629px">
     <nav class="case-nav" aria-label="Разделы кейса"><ul><li><a href="#o-proekte">О проекте</a></li><li><a href="#rabota-s-claude">Claude</a></li><li><a href="#versionnost">Git</a></li><li><a href="#plan-log-i-beklog">План, лог и бэклог</a></li><li><a href="#animatsiya">Анимация</a></li><li><a href="#rezultat">Результат</a></li><li><a href="#chto-dalshe">Что дальше</a></li></ul></nav>

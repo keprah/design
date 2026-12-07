@@ -64,7 +64,8 @@ LOCAL.update(RADIO_IMG)
 SAMPLER_IMG = {"sampler_hero": (1970, 1053), "sampler_git": (1400, 952), "sampler_reverb_poster": (1400, 646)}
 DIM.update(SAMPLER_IMG)
 LOCAL.update(SAMPLER_IMG)
-VIDEO = {"sampler_reverb": (1400, 646)}                 # assets/cases/<ключ>.mp4 + <ключ>_poster.webp
+VIDEO = {"sampler_reverb": (1400, 646),                  # assets/cases/<ключ>.mp4 + <ключ>_poster.webp
+         "sampler_demo": (1280, 592)}                    # полное видео в плеере по кнопке Play на обложке
 
 ORDER =["crm", "dashboard", "tourism", "design-system", "restaurant"]   # в портфолио только эти пять кейсов (те же, что на главной)
 SLUG = {"crm": "sales-crm", "dashboard": "financial-dashboard", "tourism": "travel-website",
@@ -106,6 +107,8 @@ T = {
         more="Other cases", more_pets="Other side projects", type="Type", website="Website", nda="Confidentiality",
         before="Before", after="After", nav_aria="Case sections", prev="Previous slide", next="Next slide", slide="Slide",
         lang_en="English", lang_ru="Русский",
+        player_watch="Watch video", player_label="Video", player_play="Play", player_pause="Pause",
+        player_mute="Mute", player_unmute="Unmute", player_seek="Seek", player_time="Time",
     ),
     "ru": dict(
         lang="ru", name="Илья Андреев", initials="IA", brand_aria="Илья Андреев — на главную",
@@ -136,6 +139,8 @@ T = {
         more="Другие кейсы", more_pets="Другие пет-проекты", type="Тип", website="Сайт", nda="Ограничения публикации",
         before="Было", after="Стало", nav_aria="Разделы кейса", prev="Предыдущий слайд", next="Следующий слайд", slide="Слайд",
         lang_en="English", lang_ru="Русский",
+        player_watch="Смотреть видео", player_label="Видео", player_play="Воспроизвести", player_pause="Пауза",
+        player_mute="Выключить звук", player_unmute="Включить звук", player_seek="Перемотка", player_time="Время",
     ),
 }
 
@@ -231,6 +236,42 @@ def video_html(v, p):
             f'<video data-loop autoplay muted loop playsinline preload="metadata" disablepictureinpicture width="{w}" height="{h}" '
             f'poster="{p}assets/cases/{k}_poster.webp" role="img" aria-label="{esc(v.get("alt", c))}">'
             f'<source src="{p}assets/cases/{k}.mp4" type="video/mp4"></video></div>{cap}</figure>')
+
+
+PLAY_SVG = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M8 5.6v12.8a1 1 0 0 0 1.52.85l10.4-6.4a1 1 0 0 0 0-1.7L9.52 4.75A1 1 0 0 0 8 5.6z"/></svg>'
+PAUSE_SVG = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/></svg>'
+VOL_SVG = ('<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M4 9.5v5h3.6l4.4 3.6V5.9L7.6 9.5H4z"/>'
+           '<path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M15.4 9.2a4 4 0 0 1 0 5.6M17.6 6.8a7.4 7.4 0 0 1 0 10.4"/></svg>')
+MUTE_SVG = ('<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M4 9.5v5h3.6l4.4 3.6V5.9L7.6 9.5H4z"/>'
+            '<path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M15.6 9.6l4.8 4.8M20.4 9.6l-4.8 4.8"/></svg>')
+
+
+def player_html(k, label, L, p):
+    """плеер для полного видео: <dialog> поверх страницы, открывается кнопкой Play на обложке или ссылкой #video.
+       Видео не грузится, пока плеер закрыт (src подставляет case.js); перемотка, звук, закрытие — свои кнопки"""
+    w, h = VIDEO[k]
+    t = lambda key: esc(L[key])
+    return f"""
+  <dialog class="player" id="video-player" data-hash="video" data-src="{p}assets/cases/{k}.mp4" aria-label="{esc(label)}">
+    <button class="player__close" type="button" data-player-close aria-label="{t("close")}">{X_SVG}</button>
+    <div class="player__box" style="--ar:{w}/{h};--arn:{w / h:.4f}">
+      <div class="player__stage" tabindex="-1" autofocus>
+        <video class="player__video" playsinline preload="none" disablepictureinpicture width="{w}" height="{h}" poster="{p}assets/cases/{k}_poster.webp"></video>
+        <span class="player__spin" aria-hidden="true"></span>
+        <button class="player__big" type="button" data-player-toggle tabindex="-1" aria-label="{t("player_play")}">{PLAY_SVG}</button>
+      </div>
+      <div class="player__bar">
+        <button class="player__btn" type="button" data-player-toggle aria-label="{t("player_play")}" data-label-play="{t("player_play")}" data-label-pause="{t("player_pause")}">
+          <span class="i-play">{PLAY_SVG}</span><span class="i-pause">{PAUSE_SVG}</span></button>
+        <span class="player__time" data-player-cur role="timer" aria-label="{t("player_time")}">0:00</span>
+        <input class="player__seek" type="range" min="0" max="1000" step="1" value="0" aria-label="{t("player_seek")}" data-player-seek>
+        <span class="player__time" data-player-dur>0:00</span>
+        <button class="player__btn" type="button" data-player-mute aria-label="{t("player_mute")}" data-label-mute="{t("player_mute")}" data-label-unmute="{t("player_unmute")}">
+          <span class="i-vol">{VOL_SVG}</span><span class="i-muted">{MUTE_SVG}</span></button>
+      </div>
+    </div>
+  </dialog>
+"""
 
 
 def slide_html(f, p, style):
@@ -549,11 +590,14 @@ def build_pet(pid, lang):
     page += header_html(L, "case", slug, p)
     hero_html = ""
     if hero:
+        vid = hero.get("video")      # ключ из VIDEO: на обложке кнопка Play, по клику (или по ссылке #video) открывается плеер
+        play = (f'<button class="play-cover" type="button" data-player-open aria-haspopup="dialog" aria-controls="video-player" aria-label="{esc(L["player_watch"])}">'
+                f'<span class="play-cover__icon">{PLAY_SVG}</span></button>') if vid else ""
         hero_html = f"""
   <figure class="case-hero">
-    <div class="case-hero__frame">{img_tag(hero["k"], hero["alt"], p, eager=True)}</div>
+    <div class="case-hero__frame">{img_tag(hero["k"], hero["alt"], p, eager=True)}{play}</div>
   </figure>
-"""
+{player_html(vid, f'{L["player_label"]}: {c.get("h1", c["title"])}', L, p) if vid else ""}"""
     page += f"""
 <main id="top">
 
