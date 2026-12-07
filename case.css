@@ -20,6 +20,64 @@
 }
 .case-page main{overflow-x:clip}
 
+/* ---------- Кнопка Play на обложке и плеер полного видео ----------
+   Обложка кейса сэмплера: круглая кнопка Play по центру, клик по любой точке обложки открывает плеер (<dialog id="video-player">).
+   Плеер: затемнение на весь экран, по центру видео и под ним строка управления (play/pause, время, перемотка, звук);
+   закрытие — крестик в углу, Esc или клик мимо видео. Адрес открытого плеера — страница + #video (см. initPlayer в case.js). */
+.play-cover{position:absolute;inset:0;display:grid;place-items:center;width:100%;height:100%;padding:0;border:0;background:none;color:#000;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.play-cover__icon{display:grid;place-items:center;width:88px;height:88px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 8px 32px rgba(0,0,0,.28);transition:transform .2s ease,background-color .2s}
+.play-cover__icon svg{width:34px;height:34px;margin-left:4px}
+.play-cover:hover .play-cover__icon{transform:scale(1.07);background:#fff}
+.play-cover:active .play-cover__icon{transform:scale(.97)}
+.play-cover:focus-visible{outline:none}
+.play-cover:focus-visible .play-cover__icon{box-shadow:0 0 0 4px #fff,0 0 0 6px #000,0 8px 32px rgba(0,0,0,.28)}
+@media (max-width:959px){.play-cover__icon{width:72px;height:72px}.play-cover__icon svg{width:28px;height:28px;margin-left:3px}}
+@media (max-width:599px){.play-cover__icon{width:56px;height:56px}.play-cover__icon svg{width:22px;height:22px;margin-left:2px}}
+
+.player{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:#090b11;color:#fff}
+.player:not([open]){display:none}
+.player[open]{display:grid;place-items:center;animation:player-in .2s ease-out}
+.player::backdrop{background:transparent}
+@keyframes player-in{from{opacity:0}to{opacity:1}}
+.player{--gap:48px}
+.player__box{width:min(1280px,calc(100vw - var(--gap)),calc((100vh - 120px)*var(--arn)))}   /* 120 = полоса управления + поля сверху и снизу */
+@supports (height:100dvh){.player__box{width:min(1280px,calc(100vw - var(--gap)),calc((100dvh - 120px)*var(--arn)))}}
+.player__stage:focus{outline:none}
+.player__stage{position:relative;aspect-ratio:var(--ar);overflow:hidden;border-radius:8px;background:#000;box-shadow:0 24px 80px rgba(0,0,0,.5)}
+.player__video{display:block;width:100%;height:100%;object-fit:contain;cursor:pointer}
+.player__big{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:72px;height:72px;margin:-36px 0 0 -36px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:#000;cursor:pointer;box-shadow:0 8px 32px rgba(0,0,0,.35);transition:opacity .2s,transform .2s}
+.player__big svg{width:28px;height:28px;margin-left:3px}
+.player__big:hover{transform:scale(1.07);background:#fff}
+.player.is-playing .player__big,.player.is-loading .player__big{opacity:0;pointer-events:none}
+.player__spin{position:absolute;left:50%;top:50%;width:36px;height:36px;margin:-18px 0 0 -18px;border:3px solid rgba(255,255,255,.25);border-top-color:#fff;border-radius:50%;opacity:0;pointer-events:none}
+.player.is-loading .player__spin{opacity:1;animation:player-spin .8s linear infinite}
+@keyframes player-spin{to{transform:rotate(360deg)}}
+.player__bar{display:flex;align-items:center;gap:10px;height:48px;margin-top:8px}
+.player__btn{flex:none;display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:none;color:#fff;cursor:pointer;transition:background-color .15s}
+.player__btn:hover{background:rgba(255,255,255,.14)}
+.player__btn:focus-visible,.player__close:focus-visible,.player__big:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.player__btn span{display:grid;place-items:center}
+.player:not(.is-playing) .i-pause,.player.is-playing .i-play,.player.is-muted .i-vol,.player:not(.is-muted) .i-muted{display:none}
+.player__time{flex:none;min-width:36px;font-size:14px;line-height:20px;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.8);text-align:center}
+.player__seek{--p:0%;--b:0%;flex:1;min-width:0;height:24px;margin:0;padding:0;background:transparent;cursor:pointer;-webkit-appearance:none;appearance:none}
+.player__seek:focus{outline:none}
+.player__seek::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(to right,#fff var(--p),rgba(255,255,255,.42) var(--p),rgba(255,255,255,.42) var(--b),rgba(255,255,255,.18) var(--b))}
+.player__seek::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(to right,#fff var(--p),rgba(255,255,255,.42) var(--p),rgba(255,255,255,.42) var(--b),rgba(255,255,255,.18) var(--b))}
+.player__seek::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-5px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.player__seek::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.player__seek:focus-visible::-webkit-slider-thumb{outline:2px solid #fff;outline-offset:2px}
+.player__seek:focus-visible::-moz-range-thumb{outline:2px solid #fff;outline-offset:2px}
+.player__close{position:absolute;top:16px;right:16px;z-index:1;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;transition:background-color .15s}
+.player__close:hover{background:rgba(255,255,255,.26)}
+.player__close svg{width:16px;height:16px}
+@media (max-width:599px){
+  .player{--gap:32px}
+  .player__close{top:8px;right:8px}
+  .player__bar{gap:6px}
+  .player__time{min-width:32px;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){.player[open]{animation:none}.play-cover__icon,.player__big{transition:none}}
+
 /* ---------- Head: title + lead ---------- */
 .case-head{width:var(--case-w);margin:0 auto;padding-top:96px}   /* 96: заголовок 80 px встаёт на ту же высоту, что в макете */
 .case-title{font-family:var(--ff-display);font-weight:400;font-size:var(--fs-h1);line-height:1.081;letter-spacing:-.02em;text-wrap:balance}

@@ -6,7 +6,8 @@
     "lead": "An iOS app for recording, loading, playing back and processing samples in real time",
     "hero": {
       "k": "sampler_hero",
-      "alt": "The sampler app on an iPhone held in both hands"
+      "alt": "The sampler app on an iPhone held in both hands",
+      "video": "sampler_demo"
     },
     "blocks": [
       {
