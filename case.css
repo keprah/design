@@ -26,13 +26,13 @@
    закрытие — крестик в углу, Esc или клик мимо видео. Адрес открытого плеера — страница + #video (см. initPlayer в case.js). */
 .play-cover{position:absolute;inset:0;display:grid;place-items:center;width:100%;height:100%;padding:0;border:0;background:none;color:#000;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .play-cover__icon{display:grid;place-items:center;width:88px;height:88px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 8px 32px rgba(0,0,0,.28);transition:transform .2s ease,background-color .2s}
-.play-cover__icon svg{width:34px;height:34px;margin-left:4px}
+.play-cover__icon svg{width:34px;height:34px}
 .play-cover:hover .play-cover__icon{transform:scale(1.07);background:#fff}
 .play-cover:active .play-cover__icon{transform:scale(.97)}
 .play-cover:focus-visible{outline:none}
 .play-cover:focus-visible .play-cover__icon{box-shadow:0 0 0 4px #fff,0 0 0 6px #000,0 8px 32px rgba(0,0,0,.28)}
-@media (max-width:959px){.play-cover__icon{width:72px;height:72px}.play-cover__icon svg{width:28px;height:28px;margin-left:3px}}
-@media (max-width:599px){.play-cover__icon{width:56px;height:56px}.play-cover__icon svg{width:22px;height:22px;margin-left:2px}}
+@media (max-width:959px){.play-cover__icon{width:72px;height:72px}.play-cover__icon svg{width:28px;height:28px}}
+@media (max-width:599px){.play-cover__icon{width:56px;height:56px}.play-cover__icon svg{width:22px;height:22px}}
 
 .player{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:#090b11;color:#fff}
 .player:not([open]){display:none}
@@ -46,7 +46,7 @@
 .player__stage{position:relative;aspect-ratio:var(--ar);overflow:hidden;border-radius:8px;background:#000;box-shadow:0 24px 80px rgba(0,0,0,.5)}
 .player__video{display:block;width:100%;height:100%;object-fit:contain;cursor:pointer}
 .player__big{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:72px;height:72px;margin:-36px 0 0 -36px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:#000;cursor:pointer;box-shadow:0 8px 32px rgba(0,0,0,.35);transition:opacity .2s,transform .2s}
-.player__big svg{width:28px;height:28px;margin-left:3px}
+.player__big svg{width:28px;height:28px}
 .player__big:hover{transform:scale(1.07);background:#fff}
 .player.is-playing .player__big,.player.is-loading .player__big{opacity:0;pointer-events:none}
 .player__spin{position:absolute;left:50%;top:50%;width:36px;height:36px;margin:-18px 0 0 -18px;border:3px solid rgba(255,255,255,.25);border-top-color:#fff;border-radius:50%;opacity:0;pointer-events:none}
