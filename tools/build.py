@@ -65,7 +65,7 @@ SAMPLER_IMG = {"sampler_hero": (1970, 1053), "sampler_git": (1400, 952), "sample
 DIM.update(SAMPLER_IMG)
 LOCAL.update(SAMPLER_IMG)
 VIDEO = {"sampler_reverb": (1400, 646),                  # assets/cases/<ключ>.mp4 + <ключ>_poster.webp
-         "sampler_demo": (1280, 592)}                    # полное видео в плеере по кнопке Play на обложке
+         "sampler_demo": (1920, 1006)}                    # полное видео в плеере по кнопке Play на обложке
 
 ORDER =["crm", "dashboard", "tourism", "design-system", "restaurant"]   # в портфолио только эти пять кейсов (те же, что на главной)
 SLUG = {"crm": "sales-crm", "dashboard": "financial-dashboard", "tourism": "travel-website",
@@ -238,7 +238,7 @@ def video_html(v, p):
             f'<source src="{p}assets/cases/{k}.mp4" type="video/mp4"></video></div>{cap}</figure>')
 
 
-PLAY_SVG = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M8 5.6v12.8a1 1 0 0 0 1.52.85l10.4-6.4a1 1 0 0 0 0-1.7L9.52 4.75A1 1 0 0 0 8 5.6z"/></svg>'
+PLAY_SVG = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M6.84 5.6v12.8a1 1 0 0 0 1.52.85l10.4-6.4a1 1 0 0 0 0-1.7L8.36 4.75A1 1 0 0 0 6.84 5.6z"/></svg>'
 PAUSE_SVG = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/></svg>'
 VOL_SVG = ('<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M4 9.5v5h3.6l4.4 3.6V5.9L7.6 9.5H4z"/>'
            '<path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M15.4 9.2a4 4 0 0 1 0 5.6M17.6 6.8a7.4 7.4 0 0 1 0 10.4"/></svg>')
