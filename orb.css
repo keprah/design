@@ -1,0 +1,48 @@
+/* ==========================================================================
+   Сфера ассистента в кейсе. Стили кнопок, поля и рамки — как на сайте (Geist, navy-кнопка, тонкая рамка #ececec).
+   Саму сферу рисует orb.js: градиент #216CFF → #8A3FFC оставлен как в элементе.
+   Всё живёт под .orbw и .fig--orb, остальную страницу не трогает.
+   ========================================================================== */
+
+/* рамка как у скриншотов кейса, но по высоте её задаёт содержимое */
+.fig--orb .fig__frame{aspect-ratio:auto;background:#fff;padding:28px 24px 32px}
+
+.orbw{container-type:inline-size;display:block;position:relative;width:100%;max-width:760px;margin:0 auto;padding:0;
+  font:400 var(--fs-meta) / 1.45 var(--ff-body);letter-spacing:normal;text-align:left;color:var(--ink-3);-webkit-font-smoothing:antialiased}
+.orbw *,.orbw *::before,.orbw *::after{box-sizing:border-box}
+.orbw div,.orbw form,.orbw button,.orbw input{margin:0}
+.orbw button,.orbw input{font:inherit;letter-spacing:inherit;color:inherit;border:0;background:none;box-shadow:none;-webkit-appearance:none;appearance:none;cursor:pointer}
+.orbw :focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:6px}
+
+/* сфера */
+.orbw .orbw-stage{position:relative;display:grid;place-items:center;height:310px;padding:0}
+.orbw .orbw-orb{--orb:170px;position:relative;width:var(--orb);height:var(--orb);border-radius:50%;cursor:default;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.orbw .orbw-orb canvas,.orbw .orbw-orb .orb-vec{position:absolute;left:50%;top:50%;width:min(760px,calc(100vw - 48px));width:min(760px,100cqw);height:290px;max-width:none;transform:translate(-50%,-50%);pointer-events:none}
+.orbw .orbw-orb .orb-vec{overflow:visible;shape-rendering:geometricPrecision}
+
+/* кнопки состояний и поле стоят в одной колонке: ширину задаёт ряд кнопок, поле растягивается на всю эту ширину */
+.orbw .orbw-ctrl{display:block;width:fit-content;max-width:100%;margin:0 auto}
+
+/* кнопки состояний: «пилюли» как плашка статуса на главной, выбранная — контур navy без заливки */
+.orbw .orbw-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:0}
+.orbw .orbw-chip{height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink-3);
+  font-size:var(--fs-meta);line-height:20px;font-weight:400;letter-spacing:.01em;transition:background-color .15s,border-color .15s,box-shadow .15s,color .15s}
+.orbw .orbw-chip:hover{background:var(--fill-soft)}
+.orbw .orbw-chip[aria-pressed=true]{background:#fff;border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy);color:var(--navy)}
+.orbw .orbw-chip:focus-visible{border-radius:999px}
+
+/* поле и кнопка «Преобразовать» */
+.orbw .orbw-say{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:100%;margin-top:20px;padding:0}
+.orbw .orbw-say input{flex:1 1 150px;min-width:0;height:42px;padding:0 16px;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px var(--line-strong);
+  font-size:var(--fs-text);line-height:24px;font-weight:var(--fw-light);letter-spacing:.015em;color:var(--ink-2);cursor:text}
+.orbw .orbw-say input:focus{box-shadow:inset 0 0 0 1px var(--navy)}
+.orbw .orbw-say button{flex:none;display:inline-flex;align-items:center;justify-content:center;height:42px;padding:0 20px;border-radius:6px;background:var(--navy);color:#fff;
+  font-size:var(--fs-text);line-height:24px;font-weight:400;letter-spacing:-.012em;white-space:nowrap;transition:opacity .15s,transform .15s}
+.orbw .orbw-say button:hover{opacity:.88}
+.orbw .orbw-say button:active{transform:scale(.98)}
+
+@media (max-width:599px){
+  .fig--orb .fig__frame{padding:16px 12px 24px}
+  .orbw .orbw-say input{flex-basis:100%}
+  .orbw .orbw-say button{width:100%}
+}

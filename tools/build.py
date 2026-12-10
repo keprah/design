@@ -2,6 +2,7 @@
 """Генератор сайта (EN + RU): главная и страницы кейсов  ->  корень репозитория
 
    python3 tools/build.py      — собрать всё:  index.html, cases/*.html,  ru/index.html, ru/cases/*.html
+                                  + cases/ai-assistant.html — скрытая страница тестового задания (только RU, без ссылок с сайта)
    python3 build.py replica    — cases/_replica.html: шаблон Case_1440.png со своим наполнением (сверка с PNG)
    python3 build.py modal      — cases/_modal.html: модалка из Frame_1321316017.png (сверка с PNG)
 
@@ -73,6 +74,10 @@ SLUG = {"crm": "sales-crm", "dashboard": "financial-dashboard", "tourism": "trav
 HOME_CARDS = ORDER                                      # на главной: два широких кейса, под ними три
 PETS = ["sampler", "radio"]                             # пет-проекты (блок на главной между «Опытом» и «Обо мне»)
 PET_SLUG = {"sampler": "ios-sampler", "radio": "online-radio"}   # страницы лежат рядом с кейсами: cases/<slug>.html
+# Скрытая страница тестового задания «AI-ассистент для корпоративной системы»: одна, только на русском, лежит рядом с кейсами
+# (cases/ai-assistant.html), ни главная, ни кейсы на неё не ссылаются, в <head> стоит noindex. Тело страницы — tools/ai_assistant.html,
+# стили — ai-case.css, сфера-маскот — orb.css + orb.js, картинки и ролики — assets/cases/ai_*.
+AI_PAGE = "ai-assistant"
 
 # ---------------------------------------------------------------------------------------------
 #  Тексты интерфейса
@@ -795,6 +800,42 @@ def build_modal():
     open(os.path.join(ROOT, "cases", "_modal.html"), "w", encoding="utf-8").write(page)
 
 
+# ---------------------------------------------------------------------------------------------
+#  Скрытая страница тестового задания
+# ---------------------------------------------------------------------------------------------
+def build_ai_assistant():
+    """cases/ai-assistant.html: отдельная страница без шапки с языком и «Get in touch», без «Обо мне», футера и ссылок на другие
+       страницы (site.js не подключаем). Для поисковиков закрыта: noindex, nofollow."""
+    p = "../"
+    title = "AI-ассистент для корпоративной системы · Илья Андреев"
+    desc = "Первый экран AI-ассистента, встроенного в интерфейс корпоративной системы"
+    fonts = ["geist-cyrillic-400-normal", "geist-cyrillic-500-normal", "playfair-display-cyrillic-400-normal"]
+    preload = "".join(f'<link rel="preload" href="{p}fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>\n' for f in fonts)
+    head = f"""<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+{preload}<link rel="stylesheet" href="{asset("styles.css", p)}">
+<link rel="stylesheet" href="{asset("case.css", p)}">
+<link rel="stylesheet" href="{asset("orb.css", p)}">
+<link rel="stylesheet" href="{asset("ai-case.css", p)}">
+<script src="{asset("case.js", p)}"></script>
+<script src="{asset("orb.js", p)}" defer></script>
+</head>
+<body class="case-page">
+
+"""
+    body = open(os.path.join(HERE, "ai_assistant.html"), encoding="utf-8").read()
+    body = re.sub(r"^<!--.*?-->\n", "", body, count=1, flags=re.S).replace("{{P}}", p)
+    out = os.path.join(ROOT, "cases")
+    os.makedirs(out, exist_ok=True)
+    open(os.path.join(out, AI_PAGE + ".html"), "w", encoding="utf-8").write(head + body.rstrip("\n") + "\n\n</body>\n</html>\n")
+
+
 if __name__ == "__main__":
     arg = sys.argv[1] if len(sys.argv) > 1 else ""
     os.makedirs(os.path.join(ROOT, "cases"), exist_ok=True)
@@ -803,7 +844,7 @@ if __name__ == "__main__":
     elif arg == "modal":
         build_modal(); print("modal built")
     else:
-        keep = {SLUG[c] + ".html" for c in ORDER} | {PET_SLUG[c] + ".html" for c in PETS}
+        keep = {SLUG[c] + ".html" for c in ORDER} | {PET_SLUG[c] + ".html" for c in PETS} | {AI_PAGE + ".html"}
         for lang in ("en", "ru"):
             build_home(lang)
             for cid in ORDER:
@@ -815,3 +856,4 @@ if __name__ == "__main__":
             for f in os.listdir(d):
                 if f.endswith(".html") and not f.startswith("_") and f not in keep:
                     os.remove(os.path.join(d, f)); print("удалён", lang, f)
+        build_ai_assistant(); print("cases/" + AI_PAGE + ".html")
