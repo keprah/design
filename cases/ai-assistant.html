@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI-ассистент для корпоративной системы · Илья Андреев</title>
+<meta name="description" content="Первый экран AI-ассистента, встроенного в интерфейс корпоративной системы">
+<link rel="preload" href="../fonts/geist-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/geist-cyrillic-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/playfair-display-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css?v=ae0588d5">
+<link rel="stylesheet" href="../case.css?v=b9b3ae42">
+<link rel="stylesheet" href="../orb.css?v=4982bd00">
+<link rel="stylesheet" href="../ai-case.css?v=a197a989">
+<script src="../case.js?v=826641bb"></script>
+<script src="../orb.js?v=ee2a74f3" defer></script>
+</head>
+<body class="case-page">
+
+<header class="header">
+  <div class="header__in">
+    <div class="brand">
+      <span class="avatar" aria-hidden="true"><img src="../assets/avatar-ilya.webp" width="36" height="36" alt=""><i class="avatar__dot"></i></span>
+      <span class="brand__name">Илья Андреев</span>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <header class="case-head">
+    <h1 class="case-title">AI-ассистент для корпоративной системы</h1>
+  </header>
+
+  <figure class="case-hero">
+    <div class="case-hero__frame"><img src="../assets/cases/ai_hero.webp" width="2400" height="1800" alt="Первый экран AI-ассистента на мониторе: сфера-маскот, вопрос «Чем могу помочь?», поле запроса, кнопки быстрых запросов и закреплённые диалоги" fetchpriority="high"></div>
+  </figure>
+
+  <div class="case-body">
+    <nav class="case-nav" aria-label="Разделы кейса"><ul>
+      <li><a href="#o-zadache">О задаче</a></li>
+      <li><a href="#process">Процесс</a></li>
+      <li><a href="#privetstvie">Приветствие</a></li>
+      <li><a href="#pole-dlya-zaprosa">Поле для запроса</a></li>
+      <li><a href="#bystrye-zaprosy">Быстрые запросы</a></li>
+      <li><a href="#istoriya-dialogov">История диалогов</a></li>
+      <li><a href="#interaktivnost">Интерактивность</a></li>
+    </ul></nav>
+    <div class="case-content">
+
+      <section class="sec" id="o-zadache"><h2 class="sec__h">О задаче</h2>
+        <details class="brief">
+          <summary>Условие задания</summary>
+          <div class="brief__body">
+            <p>Нужно спроектировать первый экран корпоративного ИИ-ассистента</p>
+            <p>Представьте корпоративного ИИ-ассистента. Он собирает информацию о компании и помогает сотрудникам в ежедневной работе.</p>
+            <p>Задание — нарисовать его первый экран: то, что человек видит, когда открывает ассистента.</p>
+            <p>На экране важно показать:</p>
+            <ul>
+              <li>как ассистент встречает пользователя;</li>
+              <li>поле ввода сообщения;</li>
+              <li>какие элементы управления есть на экране и какая за ними логика.</li>
+            </ul>
+            <p>Направление по дизайну:</p>
+            <ul>
+              <li>Максимально современно и в ногу с основными <span class="nw">тренд-сеттерами</span>.</li>
+              <li>Рекомендуется изучить интерфейсы современных ИИ, выбрав из них для референса наиболее эффектные и эмоциональные.</li>
+            </ul>
+          </div>
+        </details>
+        <p>Систему я рассматриваю в вакууме, без привязки к сфере бизнеса. Пусть это будет CRM: в ней ведут учёт товара, смотрят аналитику, назначают встречи, оформляют заказы сотрудников и так далее. Ассистент интегрирован в интерфейс CRM на отдельной вкладке панели управления.</p>
+      </section>
+
+      <section class="sec" id="process"><h2 class="sec__h">Процесс</h2>
+        <p>Всю работу, от начала до готового результата, я сделал в Claude Code. Несколько раз я использовал другие нейросети, чтобы сгенерировать графику, но потом и её обрабатывал в Claude Code.</p>
+        <p>Сначала я проанализировал задачу и наметил структуру: определил, как ассистент будет работать, как он встроится в интерфейс системы и какие органы управления и блоки в нём могут быть.</p>
+        <p>Изначально я думал расширить функционал и добавить графики и другие инструменты, которыми работник может пользоваться в течение дня. Но систему я рассматриваю в вакууме, без привязки к чему-то конкретному, и мне было сложно определить роль пользователя. Выдумывать её я не стал и остановился на общих элементах, которыми, по моему мнению, люди пользуются постоянно. Наверное, я заложил сюда и свой опыт: то, чем сам пользуюсь чаще всего. Будь у меня контекст, я мог бы изучить пользователя и подробнее проработать, например, быстрые запросы, опираясь на конкретные рабочие сценарии.</p>
+        <p>Когда набор элементов сложился, я понял, что интерфейсу не хватает живости. Ассистент — это в первую очередь помощник. У руководителей, например, есть ассистенты, и это всегда конкретный человек. Без «лица» такой ассистент воспринимается как очередной безликий <span class="nw">AI-сервис</span>.</p>
+        <p>Тогда я решил оживить интерфейс и придумать маскота или что-то похожее. Так в голову пришла идея со сферой: она может разговаривать, превращаясь в текст, и показывает своё состояние, пока выполняет действия. Я собрал отдельный компонент такой сферы для ассистента. С неё и начинается знакомство: с первого входа пользователь встречается именно со сферой.</p>
+        <figure class="fig fig--orb">
+          <div class="fig__frame">
+            <div class="orbw">
+              <div class="orbw-stage"><div class="orbw-orb" aria-label="Сфера ассистента"></div></div>
+              <div class="orbw-ctrl">
+                <div class="orbw-chips" role="group" aria-label="Состояние сферы"></div>
+                <div class="orbw-say">
+                  <input type="text" value="Чем могу помочь?" maxlength="40" aria-label="Текст, в который превратится сфера">
+                  <button type="button">Преобразовать</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </figure>
+      </section>
+
+      <section class="sec" id="privetstvie"><h2 class="sec__h">Приветствие</h2>
+        <p>Когда пользователь заходит к ассистенту, тот с ним здоровается. Приветствие буквально складывается из частиц, из которых состоит маскот.</p>
+        <p>Текст зависит от времени суток. Утром это «Доброе утро» и имя пользователя: ассистент его знает, потому что человек уже авторизован в системе. Днём, вечером и ночью приветствие меняется.</p>
+        <p>После приветствия частицы собираются в маскот, и загружается содержимое экрана.</p>
+        <figure class="fig fig--video fig--line" style="--ar:1400/788"><div class="fig__frame"><video data-loop autoplay muted loop playsinline preload="metadata" disablepictureinpicture width="1400" height="788" poster="../assets/cases/ai_greeting_poster.webp" role="img" aria-label="Приветствие «Добрый вечер, Илья» складывается из частиц, затем частицы собираются в сферу и появляется содержимое экрана"><source src="../assets/cases/ai_greeting.mp4" type="video/mp4"></video></div></figure>
+      </section>
+
+      <section class="sec" id="pole-dlya-zaprosa"><h2 class="sec__h">Поле для запроса</h2>
+        <p>Сразу на экране есть одно многофункциональное поле для запроса. Его можно написать текстом или сказать голосом: для этого есть отдельная кнопка записи.</p>
+        <p>Ещё есть кнопка для прикрепления документов. Прикрепить можно файл с рабочего компьютера, из облака или прямо из системы: любой документ, который уже лежит в инструменте, где работает ассистент.</p>
+        <figure class="fig fig--video fig--line" style="--ar:1400/788"><div class="fig__frame"><video data-loop autoplay muted loop playsinline preload="metadata" disablepictureinpicture width="1400" height="788" poster="../assets/cases/ai_field_poster.webp" role="img" aria-label="Кнопка-скрепка раскрывает меню с тремя способами прикрепить документ: с компьютера, из облака и из системы"><source src="../assets/cases/ai_field.mp4" type="video/mp4"></video></div></figure>
+      </section>
+
+      <section class="sec" id="bystrye-zaprosy"><h2 class="sec__h">Быстрые запросы</h2>
+        <p>Дальше идут кнопки быстрых запросов. Они нужны в первую очередь новичкам. Например, в компанию пришёл новый сотрудник и открыл ассистента. Он ещё не понимает, как сформулировать запрос. Кнопки помогают быстро сориентироваться и попробовать ассистента.</p>
+        <p>Потом кнопки могут меняться. История запросов обрабатывается, и кнопки подстраиваются под то, что человек спрашивает чаще всего. Например, если он часто просит сформировать отчёт за неделю, этот запрос появится среди быстрых. То же с вопросами про заказы или про что угодно ещё.</p>
+      </section>
+
+      <section class="sec" id="istoriya-dialogov"><h2 class="sec__h">История диалогов</h2>
+        <p>После кнопок идёт история запросов. Пока её нет, раздел пустой. Когда запросы появляются, последние из них видны сразу, на первом экране.</p>
+        <p>Это моя гипотеза: сотрудники часто повторяют одни и те же действия. В ходе работы у людей складываются одни и те же рабочие шаблоны, и к последним операциям они возвращаются снова. Поэтому я вывожу их сразу.</p>
+        <p>Диалоги можно закреплять, чтобы быстро к ним возвращаться. Так на первом экране проще попасть именно в те, что нужны под рукой.</p>
+        <p>Если нужно найти очень старый диалог или просто покопаться в истории, на экране есть кнопка, которая открывает боковую панель. По умолчанию она скрыта. В ней же есть кнопка нового диалога: она нужна, когда историю открывают из диалога.</p>
+        <figure class="fig fig--line" style="--ar:3310/1712"><div class="fig__frame"><img src="../assets/cases/ai_history.webp" width="2400" height="1241" loading="lazy" decoding="async" alt="Экран ассистента с открытой боковой панелью «История»: кнопка «Новый чат», поиск, закреплённые диалоги и диалоги по дням"></div></figure>
+      </section>
+
+      <section class="sec" id="interaktivnost"><h2 class="sec__h">Интерактивность</h2>
+        <p>В самом маскоте спрятана небольшая пасхалка. Если кликать по нему, он начинает закипать, раздражаться и в конце концов взрывается.</p>
+        <p>Ассистент не любит микроменеджмент: когда его постоянно дёргают, он выходит из себя. Пасхалка немного оживляет интерфейс и просто развлекает. Её можно случайно заметить, пока пользуешься ассистентом.</p>
+        <figure class="fig fig--video fig--line" style="--ar:1400/788"><div class="fig__frame"><video data-loop autoplay muted loop playsinline preload="metadata" disablepictureinpicture width="1400" height="788" poster="../assets/cases/ai_interactive_poster.webp" role="img" aria-label="Три клика по сфере: она закипает, раздражается и взрывается, а экран остаётся без маскота"><source src="../assets/cases/ai_interactive.mp4" type="video/mp4"></video></div></figure>
+      </section>
+
+    </div>
+  </div>
+  <div class="solo-end"></div>
+
+</main>
+
+</body>
+</html>

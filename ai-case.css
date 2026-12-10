@@ -1,0 +1,24 @@
+/* страница «AI-ассистент для корпоративной системы» (тестовое задание): отдельная, без выхода на остальной сайт */
+.solo-end{height:120px}
+.case-hero__frame{aspect-ratio:4/3}
+.fig--video .fig__frame{border-radius:4px}
+/* условие тестового задания: раскрывающаяся плашка в начале «О задаче» */
+.brief{margin-top:16px;border-radius:6px;background:var(--fill-soft)}
+.sec__h+.brief{margin-top:20px}
+.sec .brief+p{margin-top:24px}
+.brief summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 28px;border-radius:6px;cursor:pointer;list-style:none;
+  font-size:var(--fs-text);line-height:24px;letter-spacing:.015em;font-weight:500;color:#000;transition:background-color .15s}
+.brief summary::-webkit-details-marker{display:none}
+.brief summary:hover{background:#f2f2f2}
+.brief summary:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.brief summary::after{content:"";flex:none;width:8px;height:8px;margin:-4px 4px 0 0;border:solid #333;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .25s,margin .25s}
+.brief[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.brief__body{padding:2px 28px 26px}
+.sec .brief__body>p:first-child{margin:0}
+@media (max-width:599px){.brief summary{padding:14px 18px}.brief__body{padding:2px 18px 20px}}
+@supports selector(::details-content){
+  :root{interpolate-size:allow-keywords}
+  .brief::details-content{block-size:0;overflow:hidden;transition:block-size .25s ease,content-visibility .25s allow-discrete}
+  .brief[open]::details-content{block-size:auto}
+}
+@media (prefers-reduced-motion:reduce){.brief::details-content,.brief summary::after{transition:none}}
